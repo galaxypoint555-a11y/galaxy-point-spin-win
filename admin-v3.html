@@ -59,7 +59,7 @@ td strong{color:#fff} .muted{color:#8fa4c1} .prize{color:#ffd45a;font-weight:800
 <div class="wrap">
   <div class="top">
     <div class="brand"><h1>GALAXY <span>POINT</span></h1><p>Live Coupon, Customer & Claim Dashboard</p></div>
-    <div class="live"><span class="dot"></span><span id="liveText">AUTO REFRESH • 5 SEC</span></div>
+    <div class="live"><span class="dot"></span><span id="liveText">AUTO REFRESH • 15 SEC</span></div>
   </div>
 
   <div class="cards">
@@ -73,7 +73,7 @@ td strong{color:#fff} .muted{color:#8fa4c1} .prize{color:#ffd45a;font-weight:800
     <div class="panel-head">
       <div><h2>Customer List</h2><small id="lastUpdated">Not loaded yet</small></div>
       <div class="controls">
-        <input id="search" placeholder="Search name or mobile...">
+        <input id="search" placeholder="Search name, mobile or coupon...">
         <button id="searchBtn">SEARCH</button>
         <button id="refreshBtn">REFRESH NOW</button>
       </div>
@@ -92,135 +92,241 @@ td strong{color:#fff} .muted{color:#8fa4c1} .prize{color:#ffd45a;font-weight:800
     </div>
   </div>
 
-  <div class="footer">Private Galaxy Point admin dashboard • Optimized for large customer volumes • Claim & verification controls enabled.</div>
+  <div class="footer">Private Galaxy Point admin dashboard • Firebase Firestore Live • Claim & verification controls enabled.</div>
 </div>
 
-<script>
-const SUPABASE_URL='https://bwhtusnyqbbtdzdyqxrk.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_1XglaiHi2T8Y1VKFLPT83g_dQlSPnXS';
-const REFRESH_MS=15000;
-const PAGE_SIZE=100;
-let adminKey=localStorage.getItem("gp_admin_dashboard_key")||"";
-let page=0;
-let totalRows=0;
-let timer=null;
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  updateDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCqzZeuQZAZrdSX0evVu1ngiX9lFq99Ac4",
+  authDomain: "galaxypoint-spin-win.firebaseapp.com",
+  projectId: "galaxypoint-spin-win",
+  storageBucket: "galaxypoint-spin-win.firebasestorage.app",
+  messagingSenderId: "126204781350",
+  appId: "1:126204781350:web:15ce705416440b14c8d7e7",
+  measurementId: "G-LNT8XBLSJQ"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const ADMIN_ACCESS_KEY = "4ip_I85NXRiobC2BVUTgbdvkWZivdBek";
+const REFRESH_MS = 15000;
+const PAGE_SIZE = 100;
+
+let adminKey = localStorage.getItem("gp_admin_dashboard_key") || "";
+let allRecords = [];
+let page = 0;
+let totalRows = 0;
+let timer = null;
 
 function fmtDate(v){
   if(!v) return "—";
-  try{return new Date(v).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}catch(e){return v}
+  try{
+    const d = (v && typeof v.toDate === "function") ? v.toDate() : new Date(v);
+    if(isNaN(d.getTime())) return String(v);
+    return d.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+  }catch(e){
+    return String(v);
+  }
 }
+
 function esc(v){
   return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
-async function rpc(name, body){
-  const res=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/rpc/"+name,{
-    method:"POST",
-    headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY},
-    body:JSON.stringify(body)
-  });
-  if(!res.ok){
-    const t=await res.text();
-    if(/invalid admin access key/i.test(t)) throw new Error("Invalid admin access key.");
-    throw new Error("Dashboard error: "+res.status);
-  }
-  return await res.json();
-}
-async function fetchSummary(){
-  const d=await rpc("admin_coupon_summary",{p_admin_key:adminKey});
-  const s=Array.isArray(d)?d[0]:d;
-  document.getElementById("totalCoupons").textContent=s.total_coupons??0;
-  document.getElementById("totalNames").textContent=s.total_customers_with_name??0;
-  document.getElementById("totalMobiles").textContent=s.total_customers_with_mobile??0;
-  document.getElementById("totalPending").textContent=s.pending_verification??0;
-}
-async function fetchPage(reset=false){
-  if(reset) page=0;
-  const q=(document.getElementById("search").value||"").trim();
-  const d=await rpc("admin_coupon_page",{
-    p_admin_key:adminKey,
-    p_limit:PAGE_SIZE,
-    p_offset:page*PAGE_SIZE,
-    p_search:q
-  });
-  const payload=Array.isArray(d)?d[0]:d;
-  totalRows=payload.total??0;
-  renderRows(payload.customers||[]);
-  document.getElementById("pageInfo").textContent=`Page ${page+1} • ${totalRows} matching records`;
-  document.getElementById("prevBtn").disabled=page===0;
-  document.getElementById("nextBtn").disabled=(page+1)*PAGE_SIZE>=totalRows;
-}
-function renderRows(list){
-  const tbody=document.getElementById("rows");
 
-  tbody.innerHTML=list.map(r=>`
+function checkKey(){
+  if(!adminKey || adminKey !== ADMIN_ACCESS_KEY){
+    throw new Error("Invalid admin access key.");
+  }
+}
+
+async function loadAllFromFirestore(){
+  checkKey();
+  const snap = await getDocs(collection(db, "spin_win_coupons"));
+  const rows = [];
+  snap.forEach(d => {
+    const x = d.data() || {};
+    const num = Number(x.coupon_number || String(x.coupon_code || "").replace(/\D/g, "")) || 0;
+    rows.push({
+      docId: d.id,
+      coupon_number: num,
+      coupon_code: x.coupon_code || (num ? "GP-" + num : d.id),
+      customer_name: x.customer_name || "",
+      mobile_number: x.mobile_number || x.customer_phone || "",
+      prize: x.prize || "",
+      eligibility_status: String(x.eligibility_status || "pending").toLowerCase(),
+      created_at: x.created_at || x.timestamp || "",
+      claimed_at: x.claimed_at || "",
+      verified_at: x.verified_at || ""
+    });
+  });
+
+  rows.sort((a, b) => {
+    const numA = Number(a.coupon_number) || 0;
+    const numB = Number(b.coupon_number) || 0;
+    if (numB !== numA) return numB - numA;
+    const timeA = new Date(a.created_at || 0).getTime() || 0;
+    const timeB = new Date(b.created_at || 0).getTime() || 0;
+    return timeB - timeA;
+  });
+
+  allRecords = rows;
+}
+
+function updateSummary(){
+  const totalCoupons = allRecords.length;
+  const totalNames = allRecords.filter(r => String(r.customer_name || "").trim().length > 0).length;
+  const totalMobiles = allRecords.filter(r => /^\d{10}$/.test(String(r.mobile_number || "").replace(/\D/g, ""))).length;
+  const totalPending = allRecords.filter(r => (r.eligibility_status || "pending") === "pending").length;
+
+  document.getElementById("totalCoupons").textContent = totalCoupons;
+  document.getElementById("totalNames").textContent = totalNames;
+  document.getElementById("totalMobiles").textContent = totalMobiles;
+  document.getElementById("totalPending").textContent = totalPending;
+}
+
+function getFilteredRecords(){
+  const q = (document.getElementById("search").value || "").trim().toLowerCase();
+  if(!q) return allRecords;
+  return allRecords.filter(r =>
+    String(r.coupon_code || "").toLowerCase().includes(q) ||
+    String(r.coupon_number || "").toLowerCase().includes(q) ||
+    String(r.customer_name || "").toLowerCase().includes(q) ||
+    String(r.mobile_number || "").toLowerCase().includes(q) ||
+    String(r.prize || "").toLowerCase().includes(q) ||
+    String(r.eligibility_status || "").toLowerCase().includes(q)
+  );
+}
+
+function renderPage(reset=false){
+  if(reset) page = 0;
+  const filtered = getFilteredRecords();
+  totalRows = filtered.length;
+
+  const maxPage = Math.max(0, Math.ceil(totalRows / PAGE_SIZE) - 1);
+  if(page > maxPage) page = maxPage;
+
+  const start = page * PAGE_SIZE;
+  const pageList = filtered.slice(start, start + PAGE_SIZE);
+  renderRows(pageList);
+
+  document.getElementById("pageInfo").textContent = `Page ${page+1} • ${totalRows} matching records`;
+  document.getElementById("prevBtn").disabled = page === 0;
+  document.getElementById("nextBtn").disabled = (page+1)*PAGE_SIZE >= totalRows;
+}
+
+function renderRows(list){
+  const tbody = document.getElementById("rows");
+
+  tbody.innerHTML = list.map(r => {
+    const codeLabel = r.coupon_code || (r.coupon_number ? "GP-" + String(r.coupon_number).padStart(3,"0") : "—");
+    return `
     <tr>
-      <td><strong>GP-${String(r.id).padStart(3,"0")}</strong></td>
-      <td>${esc(r.customer_name||"—")}</td>
-      <td>${r.mobile_number?"+91 "+esc(r.mobile_number):"—"}</td>
-      <td class="prize">${esc(r.prize||"—")}</td>
+      <td><strong>${esc(codeLabel)}</strong></td>
+      <td>${esc(r.customer_name || "—")}</td>
+      <td>${r.mobile_number ? "+91 " + esc(r.mobile_number) : "—"}</td>
+      <td class="prize">${esc(r.prize || "—")}</td>
       <td>
-        <span class="status">${esc(r.eligibility_status||"pending")}</span>
-        ${r.claimed_at?`<span class="claimed-time">Claimed: ${esc(fmtDate(r.claimed_at))}</span>`:""}
+        <span class="status">${esc(r.eligibility_status || "pending")}</span>
+        ${r.claimed_at ? `<span class="claimed-time">Claimed: ${esc(fmtDate(r.claimed_at))}</span>` : ""}
       </td>
       <td class="muted">${esc(fmtDate(r.created_at))}</td>
       <td>
         <div class="action-wrap">
-          <button class="action-btn action-claimed" onclick="updateStatus(${r.id},'claimed')">CLAIMED</button>
-          <button class="action-btn action-verified" onclick="updateStatus(${r.id},'verified')">VERIFY</button>
-          <button class="action-btn action-disqualified" onclick="updateStatus(${r.id},'disqualified')">DISQUALIFY</button>
-          <button class="action-btn action-expired" onclick="updateStatus(${r.id},'expired')">EXPIRE</button>
+          <button class="action-btn action-claimed" data-doc="${esc(r.docId)}" data-st="claimed">CLAIMED</button>
+          <button class="action-btn action-verified" data-doc="${esc(r.docId)}" data-st="verified">VERIFY</button>
+          <button class="action-btn action-disqualified" data-doc="${esc(r.docId)}" data-st="disqualified">DISQUALIFY</button>
+          <button class="action-btn action-expired" data-doc="${esc(r.docId)}" data-st="expired">EXPIRE</button>
         </div>
       </td>
-    </tr>`).join("");
+    </tr>`;
+  }).join("");
 
-  document.getElementById("empty").style.display=
-  list.length?"none":"block";
+  tbody.querySelectorAll("button[data-doc]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const docId = btn.getAttribute("data-doc");
+      const st = btn.getAttribute("data-st");
+      window.updateStatus(docId, st);
+    });
+  });
+
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
 }
 
-async function updateStatus(id,status){
-  const labels={
-    claimed:"mark this coupon as CLAIMED",
-    verified:"mark this customer as VERIFIED",
-    disqualified:"DISQUALIFY this customer",
-    expired:"mark this coupon as EXPIRED"
+window.updateStatus = async function(docId, status){
+  const labels = {
+    claimed: "mark this coupon as CLAIMED",
+    verified: "mark this customer as VERIFIED",
+    disqualified: "DISQUALIFY this customer",
+    expired: "mark this coupon as EXPIRED"
   };
-  if(!confirm("Are you sure you want to "+(labels[status]||status)+"?")) return;
+  if(!confirm("Are you sure you want to " + (labels[status] || status) + "?")) return;
 
   try{
-    await rpc("admin_update_coupon_status",{
-      p_admin_key:adminKey,
-      p_coupon_id:id,
-      p_status:status
-    });
+    checkKey();
+    const payload = {
+      eligibility_status: status,
+      updated_at: serverTimestamp()
+    };
+    if(status === "claimed") payload.claimed_at = new Date().toISOString();
+    if(status === "verified") payload.verified_at = new Date().toISOString();
+
+    await updateDoc(doc(db, "spin_win_coupons", docId), payload);
     await refreshAll(false);
   }catch(e){
     alert(e.message);
   }
-}
+};
 
 async function refreshAll(reset=false){
-  await Promise.all([fetchSummary(),fetchPage(reset)]);
-  document.getElementById("lastUpdated").textContent="Last updated: "+new Date().toLocaleTimeString("en-IN");
+  await loadAllFromFirestore();
+  updateSummary();
+  renderPage(reset);
+  document.getElementById("lastUpdated").textContent = "Last updated: " + new Date().toLocaleTimeString("en-IN");
 }
+
 async function start(){
   try{
     await refreshAll(true);
     document.getElementById("login").classList.add("hidden");
-    localStorage.setItem("gp_admin_dashboard_key",adminKey);
+    localStorage.setItem("gp_admin_dashboard_key", adminKey);
     clearInterval(timer);
-    timer=setInterval(()=>refreshAll(false).catch(()=>{}),REFRESH_MS);
+    timer = setInterval(() => refreshAll(false).catch(()=>{}), REFRESH_MS);
   }catch(e){
-    document.getElementById("loginError").textContent=e.message;
+    document.getElementById("loginError").textContent = e.message;
   }
 }
-document.getElementById("loginBtn").onclick=()=>{adminKey=document.getElementById("adminKey").value.trim();start()};
-document.getElementById("adminKey").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("loginBtn").click()});
-document.getElementById("refreshBtn").onclick=()=>refreshAll(false).catch(e=>alert(e.message));
-document.getElementById("searchBtn").onclick=()=>fetchPage(true).catch(e=>alert(e.message));
-document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("searchBtn").click()});
-document.getElementById("prevBtn").onclick=()=>{if(page>0){page--;fetchPage()}};
-document.getElementById("nextBtn").onclick=()=>{if((page+1)*PAGE_SIZE<totalRows){page++;fetchPage()}};
-if(adminKey){document.getElementById("adminKey").value=adminKey;start()}
+
+document.getElementById("loginBtn").onclick = () => {
+  adminKey = document.getElementById("adminKey").value.trim();
+  start();
+};
+document.getElementById("adminKey").addEventListener("keydown", e => {
+  if(e.key === "Enter") document.getElementById("loginBtn").click();
+});
+document.getElementById("refreshBtn").onclick = () => refreshAll(false).catch(e => alert(e.message));
+document.getElementById("searchBtn").onclick = () => renderPage(true);
+document.getElementById("search").addEventListener("input", () => renderPage(true));
+document.getElementById("search").addEventListener("keydown", e => {
+  if(e.key === "Enter") renderPage(true);
+});
+document.getElementById("prevBtn").onclick = () => { if(page > 0){ page--; renderPage(false); } };
+document.getElementById("nextBtn").onclick = () => { if((page+1)*PAGE_SIZE < totalRows){ page++; renderPage(false); } };
+
+if(adminKey){
+  document.getElementById("adminKey").value = adminKey;
+  start();
+}
 </script>
 </body>
 </html>
