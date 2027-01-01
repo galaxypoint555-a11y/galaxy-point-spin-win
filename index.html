@@ -3,517 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b5cff">
-<meta name="description" content="GALAXY POINT, Kharghar, Navi Mumbai - Connect with us & get free assured gifts">
-<title>GALAXY POINT | Official Links</title>
+<meta name="theme-color" content="#071b42">
+<meta name="description" content="Spin the Galaxy Point lucky wheel and discover your gift.">
+<title>Galaxy Point | Spin & Win</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#0a1f44;
-  --muted:#52678f;
-  --blue:#0b5cff;
-  --deep:#0637a8;
-  --sky:#38bdf8;
-  --line:#d9e6ff;
-  --gold:#f59e0b;
-  --gold-deep:#b45309;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Inter,system-ui,sans-serif;
-  color:var(--ink);
-  background:linear-gradient(180deg,#ffffff 0%,#f3f7ff 55%,#ffffff 100%);
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:28px 16px;
-  overflow-x:hidden;
-}
-
-/* ---------- animated background ---------- */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.orb{position:absolute;width:48vmax;height:48vmax;border-radius:50%;filter:blur(70px);animation:drift 18s ease-in-out infinite alternate}
-.o1{background:#9cc0ff;opacity:.55;top:-18vmax;left:-14vmax}
-.o2{background:#a5e4ff;opacity:.55;top:22vh;right:-22vmax;animation-duration:23s;animation-delay:-6s}
-.o3{background:#c3d2ff;opacity:.55;bottom:-22vmax;left:10vw;animation-duration:27s;animation-delay:-11s}
-@keyframes drift{
-  50%{transform:translate(9vw,7vh) scale(1.18)}
-  100%{transform:translate(-7vw,11vh) scale(.92)}
-}
-#fx{position:absolute;inset:0;width:100%;height:100%}
-.waves{position:absolute;bottom:0;left:0;width:200%;height:150px}
-.waves path{animation:wave 14s linear infinite}
-.waves path+path{animation-duration:22s;animation-direction:reverse}
-@keyframes wave{to{transform:translateX(-720px)}}
-
-/* ---------- main container ---------- */
-.container{
-  width:min(430px,100%);
-  text-align:center;
-}
-
-/* ---------- logo & brand name ---------- */
-.logo-box{
-  position:relative;
-  width:124px;
-  height:124px;
-  margin:0 auto 18px;
-  animation:float 5s ease-in-out infinite;
-}
-.logo-box::before{
-  content:"";
-  position:absolute;
-  inset:-5px;
-  border-radius:50%;
-  background:conic-gradient(var(--blue),var(--sky),#fff,var(--deep),var(--blue));
-  animation:spin 6s linear infinite;
-}
-.logo-box::after{
-  content:"";
-  position:absolute;
-  inset:-5px;
-  border-radius:50%;
-  border:2px solid var(--sky);
-  animation:ping 2.6s ease-out infinite;
-}
-.logo{
-  position:relative;
-  z-index:1;
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  background:#fff;
-  padding:14px;
-  overflow:hidden;
-  box-shadow:0 14px 40px rgba(11,92,255,.22);
-}
-.logo svg{width:100%;height:100%}
-.logo img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  padding:12px;
-  background:#fff;
-  opacity:0;
-  transition:opacity .3s;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes float{50%{transform:translateY(-8px)}}
-@keyframes ping{to{transform:scale(1.35);opacity:0}}
-
-h1{
-  font-family:Sora,Inter,sans-serif;
-  font-size:clamp(28px,8vw,38px);
-  font-weight:800;
-  letter-spacing:-.02em;
-  margin-bottom:6px;
-  background:linear-gradient(100deg,var(--deep),var(--blue),var(--sky),var(--blue),var(--deep));
-  background-size:250% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  animation:shine 6s linear infinite;
-}
-@keyframes shine{to{background-position:250% center}}
-
-/* Brand information */
-.brand-location{
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--deep);
-  margin-bottom:10px;
-}
-.intro{
-  font-size:14px;
-  line-height:1.55;
-  color:var(--muted);
-  max-width:380px;
-  margin:0 auto 18px;
-}
-
-/* ---------- Assured Gift Promo Card ---------- */
-.gift-card{
-  position:relative;
-  background:linear-gradient(135deg,#0637a8 0%,#0b5cff 55%,#1d7bff 100%);
-  color:#fff;
-  border-radius:20px;
-  padding:16px 18px;
-  margin-bottom:20px;
-  text-align:left;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  box-shadow:0 14px 32px rgba(11,92,255,.26);
-  border:1px solid rgba(255,255,255,.22);
-  overflow:hidden;
-}
-.gift-card::after{
-  content:"";
-  position:absolute;
-  top:-40%;
-  right:-15%;
-  width:140px;
-  height:140px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 70%);
-  pointer-events:none;
-}
-.gift-icon{
-  width:48px;
-  height:48px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#fde68a,#f59e0b);
-  color:#78350f;
-  display:grid;
-  place-items:center;
-  flex:none;
-  box-shadow:0 8px 18px rgba(245,158,11,.35);
-  animation:pulseGift 2.4s ease-in-out infinite;
-}
-.gift-icon svg{width:26px;height:26px}
-@keyframes pulseGift{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.07)}
-}
-.gift-content{min-width:0;position:relative;z-index:1}
-.gift-badge{
-  display:inline-block;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:#78350f;
-  background:#fde68a;
-  padding:3px 8px;
-  border-radius:999px;
-  margin-bottom:5px;
-}
-.gift-title{
-  font-family:Sora,Inter,sans-serif;
-  font-size:15px;
-  font-weight:800;
-  line-height:1.25;
-  margin-bottom:3px;
-}
-.gift-desc{
-  font-size:12px;
-  line-height:1.4;
-  color:rgba(255,255,255,.88);
-  font-weight:500;
-}
-
-.section-label{
-  font-size:11px;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  font-weight:700;
-  color:var(--muted);
-  margin:0 0 12px;
-}
-
-/* ---------- social links list ---------- */
-.links{
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-}
-.link{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  padding:14px 16px;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--line);
-  border-radius:18px;
-  text-decoration:none;
-  color:var(--ink);
-  box-shadow:0 8px 24px rgba(11,60,160,.08);
-  transition:transform .25s,box-shadow .25s,border-color .25s;
-}
-.link:hover{
-  transform:translateY(-3px);
-  box-shadow:0 16px 32px rgba(11,92,255,.16);
-  border-color:var(--blue);
-}
-.icon{
-  width:46px;
-  height:46px;
-  border-radius:13px;
-  display:grid;
-  place-items:center;
-  flex:none;
-  color:#fff;
-  transition:transform .3s;
-}
-.icon svg{width:24px;height:24px}
-.link:hover .icon{transform:scale(1.08) rotate(-4deg)}
-
-.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
-.yt{background:#ff0000}
-.fb{background:#1877f2}
-.gr{
-  background:#ffffff;
-  border:1px solid #e2e8f0;
-  box-shadow:0 4px 12px rgba(15,23,42,.08);
-}
-.gr svg{width:26px;height:26px}
-
-.link-copy{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:2px;
-  text-align:left;
-  min-width:0;
-}
-.name-row{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.name{
-  font-family:Sora,Inter,sans-serif;
-  font-size:16.5px;
-  font-weight:700;
-  color:var(--ink);
-}
-.perk-tag{
-  font-size:10px;
-  font-weight:700;
-  color:var(--deep);
-  background:#e8f0ff;
-  border:1px solid #c7d9ff;
-  padding:2px 7px;
-  border-radius:999px;
-  white-space:nowrap;
-}
-.link-detail{
-  font-size:12px;
-  line-height:1.35;
-  color:var(--muted);
-  font-weight:500;
-}
-.arrow{
-  margin-left:auto;
-  color:var(--blue);
-  font-size:18px;
-  font-weight:800;
-  transition:transform .25s;
-}
-.link:hover .arrow{transform:translateX(5px)}
-
-/* ---------- How to claim strip ---------- */
-.claim-note{
-  margin-top:18px;
-  padding:11px 14px;
-  border-radius:14px;
-  background:rgba(255,255,255,.78);
-  border:1px dashed #b6ceff;
-  font-size:12px;
-  line-height:1.5;
-  color:var(--muted);
-}
-.claim-note strong{color:var(--deep)}
-
-.footer{
-  margin:16px 0 0;
-  font-size:12px;
-  line-height:1.6;
-  color:var(--muted);
-}
-.link:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  #fx{display:none}
-}
+:root{--navy:#061735;--blue:#1265f4;--cyan:#42d8ff;--gold:#ffd56a;--ink:#10264c;--muted:#72819b}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--navy)}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% -10%,#174d9d 0%,#0b2857 37%,#061735 76%);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none;z-index:0;animation:floatGlow 12s ease-in-out infinite alternate}
+body:before{background:#087cff;top:-210px;left:-170px}body:after{background:#08c5ed;right:-220px;bottom:-220px;animation-delay:-5s}
+@keyframes floatGlow{to{transform:translate(80px,65px) scale(1.25)}}
+.page{position:relative;z-index:1;width:min(100%,560px);margin:auto;padding:26px 18px 34px;text-align:center}
+.brand{display:flex;justify-content:center;align-items:center;gap:11px;margin:2px auto 10px}
+.brand-mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#fff,#cfe8ff);color:#103d83;display:grid;place-items:center;font:900 19px Outfit;box-shadow:0 8px 28px #0005,inset 0 1px 0 #fff}
+.brand-name{text-align:left;font:900 19px Outfit;letter-spacing:1.1px}.brand-sub{display:block;font:700 9px Inter;letter-spacing:2.4px;color:#8fcfff;margin-top:2px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:12px 0 9px;padding:7px 12px;border:1px solid #ffffff2b;border-radius:99px;background:#ffffff0d;color:#b8e9ff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:#61f5b4;box-shadow:0 0 0 5px #61f5b422;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #61f5b400}}
+h1{font:900 clamp(38px,10vw,58px)/.98 Outfit;margin:4px 0 9px;letter-spacing:-2px;background:linear-gradient(100deg,#fff 15%,#a7eaff 48%,#fff 78%);background-size:220%;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.subtitle{margin:0 auto 19px;color:#b8cbe9;font-size:13px;line-height:1.6;max-width:350px}
+.prize-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 auto 19px}
+.prize{min-width:0;padding:10px 4px 9px;border:1px solid #ffffff1e;border-radius:13px;background:linear-gradient(150deg,#ffffff16,#ffffff08);box-shadow:inset 0 1px 0 #ffffff12;backdrop-filter:blur(12px)}
+.prize-icon{font-size:21px;display:block;margin-bottom:5px;filter:drop-shadow(0 3px 6px #0005)}
+.prize strong{display:block;font-size:9px;line-height:1.3;color:#fff}.prize small{display:block;margin-top:4px;color:#a9c5e9;font-size:9px;font-weight:700}
+.wheel-area{position:relative;width:min(82vw,370px);aspect-ratio:1;margin:0 auto 17px;display:grid;place-items:center;filter:drop-shadow(0 20px 32px #0007)}
+.wheel-halo{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,#44dfff,#fff4b8,#1674ff,#44dfff);filter:blur(1px);animation:haloSpin 14s linear infinite}
+@keyframes haloSpin{to{transform:rotate(360deg)}}
+.wheel-frame{position:relative;width:100%;height:100%;border-radius:50%;padding:8px;background:linear-gradient(145deg,#f9e5a0,#a66b18 24%,#fff0b4 43%,#996016 65%,#ffe8a0);box-shadow:inset 0 0 0 2px #fff9,0 0 0 5px #ffffff18}
+#wheel{display:block;width:100%;height:100%;border-radius:50%;transform:rotate(0deg);will-change:transform}
+.pointer{position:absolute;z-index:5;top:-13px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:36px solid #fff4c5;filter:drop-shadow(0 5px 4px #0008)}
+.pointer:after{content:"";position:absolute;left:-8px;top:-35px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:18px solid #e59b20}
+.center-cap{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:22%;height:22%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff,#d7eaff 35%,#0b4cb2 75%);border:5px solid #f9df91;box-shadow:0 4px 16px #0008,inset 0 0 0 2px #fff9;color:#123b78;font:900 clamp(12px,3.5vw,18px) Outfit;letter-spacing:-.5px;text-shadow:0 1px #fff}
+.spin-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:11px;width:min(100%,300px);min-height:58px;border:0;border-radius:17px;padding:15px 25px;background:linear-gradient(110deg,#ffe8a1,#ffbd43 48%,#ffe7a0);color:#382006;font:900 16px Outfit;letter-spacing:1.2px;cursor:pointer;box-shadow:0 8px 0 #9c5b13,0 15px 30px #0005,inset 0 1px 0 #fff;transition:transform .18s,filter .18s}
+.spin-btn:before{content:"";position:absolute;inset:2px;border-radius:15px;border:1px solid #fff9;z-index:-1}
+.spin-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}.spin-btn:active{transform:translateY(5px);box-shadow:0 3px 0 #9c5b13,0 8px 18px #0005}
+.spin-btn:disabled{cursor:wait;filter:saturate(.7);opacity:.8;transform:none}
+.spin-icon{font-size:20px;display:inline-block}.spinning .spin-icon{animation:spinIcon .8s linear infinite}@keyframes spinIcon{to{transform:rotate(360deg)}}
+.hint{font-size:10px;color:#91acd1;margin:14px 0 20px;letter-spacing:.25px}
+.review-card{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(110deg,#ffffff13,#ffffff08);box-shadow:inset 0 1px 0 #ffffff12}
+.google-g{flex:none;width:39px;height:39px;border-radius:12px;background:#fff;display:grid;place-items:center;font:900 23px Arial;background:linear-gradient(white,white);color:#4285f4}
+.review-copy{min-width:0;flex:1}.review-copy strong{display:block;font-size:12px}.review-copy span{display:block;margin-top:4px;color:#a9c2e3;font-size:10px;line-height:1.4}
+.review-link{flex:none;text-decoration:none;border-radius:10px;padding:10px 12px;background:#fff;color:#163d78;font-size:10px;font-weight:900;white-space:nowrap;transition:.2s}.review-link:hover{transform:translateY(-2px);box-shadow:0 6px 16px #0003}
+.footer{margin:20px 0 0;color:#718daf;font-size:9px;letter-spacing:1.5px;font-weight:700}
+.overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#020b1bd9;backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.overlay.show{opacity:1;visibility:visible}
+.result-card{position:relative;width:min(100%,390px);overflow:hidden;border:1px solid #ffffff35;border-radius:26px;padding:29px 22px 24px;background:radial-gradient(circle at 50% 0%,#276ac1,#102e61 57%,#091b3a);box-shadow:0 25px 80px #0009;transform:translateY(25px) scale(.94);transition:transform .4s cubic-bezier(.2,.8,.2,1);text-align:center}
+.show .result-card{transform:translateY(0) scale(1)}
+.result-glow{position:absolute;width:230px;height:230px;border-radius:50%;background:#4fdcff33;filter:blur(55px);top:-110px;left:calc(50% - 115px);pointer-events:none}
+.trophy{position:relative;font-size:58px;animation:bounce .9s ease-in-out infinite alternate}@keyframes bounce{to{transform:translateY(-8px) rotate(5deg)}}
+.result-kicker{position:relative;color:#a9e9ff;font-size:10px;font-weight:900;letter-spacing:2.5px;margin:12px 0 8px}
+.result-title{position:relative;font:900 29px/1.08 Outfit;color:#fff;margin:0 0 10px}
+.result-desc{position:relative;color:#c5d8f4;font-size:12px;line-height:1.6;margin:0 auto 21px;max-width:280px}
+.result-actions{position:relative;display:grid;gap:9px}
+.claim-btn,.close-btn{min-height:47px;border-radius:13px;font:800 12px Inter;cursor:pointer}
+.claim-btn{border:0;background:linear-gradient(110deg,#ffe9a6,#ffbd43);color:#352006;text-decoration:none;display:grid;place-items:center}
+.close-btn{border:1px solid #ffffff32;background:#ffffff10;color:#fff}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
+.confetti i{position:absolute;top:-15px;width:8px;height:13px;border-radius:2px;animation:fall var(--dur) linear forwards;transform:rotate(var(--rot));opacity:.95}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(780deg);opacity:.1}}
+@media(max-width:370px){.page{padding:20px 13px 28px}.prize{padding:8px 2px}.prize strong{font-size:8px}.review-card{gap:8px;padding:11px}.review-link{padding:9px}.wheel-area{width:min(86vw,340px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<main class="page">
+  <header>
+    <div class="brand"><div class="brand-mark">GP</div><div class="brand-name">GALAXY POINT<span class="brand-sub">KHARGHAR · NAVI MUMBAI</span></div></div>
+    <div class="eyebrow"><span class="pulse"></span> THE LUCKY WHEEL IS LIVE</div>
+    <h1>SPIN &amp; WIN</h1>
+    <p class="subtitle">Your lucky moment starts here. Give the wheel a spin and see what surprise is waiting for you!</p>
+  </header>
 
-<div class="bg" aria-hidden="true">
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-  <svg class="waves" viewBox="0 0 2880 150" preserveAspectRatio="none">
-    <path fill="#0b5cff" opacity=".09" d="M0 80 Q180 20 360 80 T720 80 T1080 80 T1440 80 T1800 80 T2160 80 T2520 80 T2880 80 V150 H0Z"/>
-    <path fill="#38bdf8" opacity=".14" d="M0 100 Q180 150 360 100 T720 100 T1080 100 T1440 100 T1800 100 T2160 100 T2520 100 T2880 100 V150 H0Z"/>
-  </svg>
-  <canvas id="fx"></canvas>
-</div>
+  <section class="prize-strip" aria-label="Available prizes">
+    <div class="prize"><span class="prize-icon">📱</span><strong>Tempered Glass</strong><small>₹99 VALUE</small></div>
+    <div class="prize"><span class="prize-icon">🎧</span><strong>Neckband</strong><small>₹199 VALUE</small></div>
+    <div class="prize"><span class="prize-icon">🎵</span><strong>Redmi Buds 5</strong><small>₹999 VALUE</small></div>
+    <div class="prize"><span class="prize-icon">🍀</span><strong>Try Again</strong><small>GOOD LUCK!</small></div>
+  </section>
 
-<main class="container">
-  <div class="logo-box">
-    <div class="logo">
-      <svg viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GALAXY POINT GP Logo">
-        <path fill="#111111" d="M 38 118 C 32 70 66 36 126 36 L 266 36 C 312 36 334 62 334 94 C 334 128 308 150 264 150 L 214 150 L 214 182 L 178 182 L 178 114 L 262 114 C 282 114 294 106 294 93 C 294 80 282 72 262 72 L 122 72 C 78 72 52 90 38 118 Z"/>
-        <path fill="#1F4172" d="M 42 126 C 52 108 66 96 84 89 L 76 116 C 72 134 86 146 112 146 L 136 146 L 136 122 L 94 122 L 114 96 L 166 96 L 166 182 L 110 182 C 66 182 40 158 42 126 Z"/>
-      </svg>
-      <img src="logo.png" alt="GALAXY POINT" onload="this.style.opacity=1" onerror="this.remove()">
-    </div>
-  </div>
-
-  <h1>GALAXY POINT</h1>
-  <p class="brand-location">Kharghar · Navi Mumbai</p>
-  <p class="intro">Your destination for new &amp; pre-owned smartphones, accessories and expert mobile repair services.</p>
-
-  <!-- Free Assured Gift Promo Banner -->
-  <section class="gift-card" aria-label="Free Assured Gifts Offer">
-    <div class="gift-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="20 12 20 22 4 22 4 12"></polyline>
-        <rect x="2" y="7" width="20" height="5"></rect>
-        <line x1="12" y1="22" x2="12" y2="7"></line>
-        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
-        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
-      </svg>
-    </div>
-    <div class="gift-content">
-      <span class="gift-badge">Customer Reward</span>
-      <h2 class="gift-title">Connect With Us &amp; Get FREE Assured Gifts!</h2>
-      <p class="gift-desc">Follow our channels or leave a review to unlock exclusive gifts &amp; in-store offers.</p>
+  <section class="wheel-area" aria-label="Prize wheel">
+    <div class="wheel-halo"></div>
+    <div class="wheel-frame">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="900" height="900" role="img" aria-label="Four prize wheel: tempered glass, neckband, Redmi Buds 5, and better luck next time"></canvas>
+      <div class="center-cap">GALAXY<br>POINT</div>
     </div>
   </section>
 
-  <p class="section-label">Choose a platform to connect</p>
+  <button class="spin-btn" id="spinBtn" type="button"><span class="spin-icon">✦</span><span id="btnText">SPIN THE WHEEL</span><span class="spin-icon">✦</span></button>
+  <p class="hint" id="hint">ONE TAP. FOUR POSSIBLE SURPRISES. GOOD LUCK!</p>
 
-  <nav class="links" aria-label="Social Links">
-    <a class="link"
-       href="https://www.instagram.com/galaxy_pointt26?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw%3D%3D"
-       data-app-android="intent://instagram.com/_u/galaxy_pointt26/#Intent;package=com.instagram.android;scheme=https;end"
-       data-app-ios="instagram://user?username=galaxy_pointt26"
-       target="_blank" rel="noopener noreferrer">
-      <span class="icon ig">
-        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-      </span>
-      <span class="link-copy">
-        <span class="name-row"><span class="name">Instagram</span><span class="perk-tag">Exclusive Deals</span></span>
-        <span class="link-detail">Follow for new arrivals &amp; daily offers</span>
-      </span>
-      <span class="arrow">→</span>
-    </a>
-
-    <a class="link"
-       href="https://www.youtube.com/@Galaxy_Pointt"
-       data-app-android="intent://www.youtube.com/@Galaxy_Pointt#Intent;package=com.google.android.youtube;scheme=https;end"
-       data-app-ios="youtube://www.youtube.com/@Galaxy_Pointt"
-       target="_blank" rel="noopener noreferrer">
-      <span class="icon yt">
-        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-        </svg>
-      </span>
-      <span class="link-copy">
-        <span class="name-row"><span class="name">YouTube</span></span>
-        <span class="link-detail">Subscribe for product videos &amp; updates</span>
-      </span>
-      <span class="arrow">→</span>
-    </a>
-
-    <a class="link"
-       href="https://www.facebook.com/profile.php?id=61564504002027"
-       data-app-android="intent://profile/61564504002027#Intent;package=com.facebook.katana;scheme=fb;end"
-       data-app-ios="fb://profile/61564504002027"
-       target="_blank" rel="noopener noreferrer">
-      <span class="icon fb">
-        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-        </svg>
-      </span>
-      <span class="link-copy">
-        <span class="name-row"><span class="name">Facebook</span></span>
-        <span class="link-detail">Follow us for news &amp; announcements</span>
-      </span>
-      <span class="arrow">→</span>
-    </a>
-
-    <a class="link"
-       href="https://www.google.com/search?sca_esv=08120c09c120fa9d&sxsrf=AKL5yDj37oZ0rHMGOkz-YYbTu3uNUEnMxg:1798811164344&q=%F0%9D%90%86%F0%9D%90%9A%F0%9D%90%A5%F0%9D%90%9A%F0%9D%90%B1%F0%9D%90%B2+%F0%9D%90%8F%F0%9D%90%A8%F0%9D%90%A2%F0%9D%90%A7%F0%9D%90%AD+reviews&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c2_I7v6dtbH3zjK-UqvWOTaO7Jjr_sceAMlW4fD9HMmQ5j9W-mtJ_lri1G6NgpvXUPaxHnx1iK48DLPE-Au0YbFR2f0D9DRTRbUybk1fX3RDJnKOHYz3D-6m9XZA2S64-BoMS6w%3D&sa=X&sqi=2&ved=2ahUKEwiNzt_jpYCZAxWmmeEIHQmMBGcQyNoBKAB6BAgoEAA&ictx=1&biw=1440&bih=731&dpr=2"
-       target="_blank" rel="noopener noreferrer">
-      <span class="icon gr" aria-hidden="true">
-        <!-- Original Google 'G' Logo -->
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
-          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-        </svg>
-      </span>
-      <span class="link-copy">
-        <span class="name-row"><span class="name">Google Review</span><span class="perk-tag">Free Gift Perk</span></span>
-        <span class="link-detail">Share your feedback &amp; rate us on Google</span>
-      </span>
-      <span class="arrow">→</span>
-    </a>
-  </nav>
-
-  <p class="claim-note"><strong>How to claim:</strong> Simply show your follow or review at our <strong>Galaxy Point</strong> store counter to receive your assured gift.</p>
-  <p class="footer">Thank you for being part of Galaxy Point.</p>
+  <section class="review-card">
+    <div class="google-g">G</div>
+    <div class="review-copy"><strong>Enjoyed your Galaxy Point experience?</strong><span>Share your feedback with us on Google.</span></div>
+    <a class="review-link" href="https://www.google.com/search?sca_esv=08120c09c120fa9d&sxsrf=AKL5yDj37oZ0rHMGOkz-YYbTu3uNUEnMxg:1798811164344&q=%F0%9D%90%86%F0%9D%90%9A%F0%9D%90%A5%F0%9D%90%9A%F0%9D%90%B1%F0%9D%90%B2+%F0%9D%90%8F%F0%9D%90%A8%F0%9D%90%A2%F0%9D%90%A7%F0%9D%90%AD+reviews&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c2_I7v6dtbH3zjK-UqvWOTaO7Jjr_sceAMlW4fD9HMmQ5j9W-mtJ_lri1G6NgpvXUPaxHnx1iK48DLPE-Au0YbFR2f0D9DRTRbUybk1fX3RDJnKOHYz3D-6m9XZA2S64-BoMS6w%3D&sa=X&sqi=2&ved=2ahUKEwiNzt_jpYCZAxWmmeEIHQmMBGcQyNoBKAB6BAgoEAA&ictx=1&biw=1440&bih=731&dpr=2" target="_blank" rel="noopener noreferrer">WRITE A REVIEW ↗</a>
+  </section>
+  <p class="footer">ONE DESTINATION. EVERY MOBILE SOLUTION.</p>
 </main>
 
+<div class="overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="result-card">
+    <div class="result-glow"></div>
+    <div class="trophy" id="resultEmoji">🎉</div>
+    <div class="result-kicker" id="resultKicker">CONGRATULATIONS!</div>
+    <h2 class="result-title" id="resultTitle">YOU WON!</h2>
+    <p class="result-desc" id="resultDesc">Your surprise is waiting for you at Galaxy Point.</p>
+    <div class="result-actions">
+      <a class="claim-btn" id="claimBtn" href="https://www.google.com/maps/search/?api=1&query=Galaxy+Point+Shop+49+Haware+Tiara+Mall+Sector+13+Kharghar+Navi+Mumbai" target="_blank" rel="noopener noreferrer">VISIT GALAXY POINT</a>
+      <button class="close-btn" id="closeBtn" type="button">CLOSE</button>
+    </div>
+  </div>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
 <script>
-/* Direct app redirect on mobile (with web fallback) */
-const ua = navigator.userAgent || '';
-const isAndroid = /Android/i.test(ua);
-const isIOS = /iPhone|iPad|iPod/i.test(ua);
+(() => {
+  const canvas = document.getElementById('wheel');
+  const ctx = canvas.getContext('2d');
+  const spinBtn = document.getElementById('spinBtn');
+  const btnText = document.getElementById('btnText');
+  const hint = document.getElementById('hint');
+  const overlay = document.getElementById('resultOverlay');
+  const closeBtn = document.getElementById('closeBtn');
+  const TAU = Math.PI * 2;
+  const prizes = [
+    {name:'TEMPERED GLASS',sub:'₹99 VALUE',emoji:'📱',color:'#1768dc',text:'#ffffff',title:'TEMPERED GLASS!',desc:'You have won a tempered glass worth ₹99. Show this screen at the Galaxy Point counter.',kicker:'LUCKY YOU!'},
+    {name:'NECKBAND',sub:'₹199 VALUE',emoji:'🎧',color:'#12a6bd',text:'#062b48',title:'NECKBAND!',desc:'You have won a neckband worth ₹199. Show this screen at the Galaxy Point counter.',kicker:'AWESOME WIN!'},
+    {name:'REDMI BUDS 5',sub:'₹999 VALUE',emoji:'🎵',color:'#f4bd48',text:'#402708',title:'REDMI BUDS 5!',desc:'You have won Redmi Buds 5 worth ₹999. Show this screen at the Galaxy Point counter.',kicker:'JACKPOT MOMENT!'},
+    {name:'BETTER LUCK',sub:'NEXT TIME',emoji:'🍀',color:'#e94e69',text:'#ffffff',title:'BETTER LUCK NEXT TIME',desc:'Today might not be your day, but your next great moment could be just around the corner. Thank you for visiting Galaxy Point!',kicker:'KEEP THE GOOD VIBES!'}
+  ];
+  const arc = TAU / prizes.length;
+  let rotation = 0, busy = false;
 
-document.querySelectorAll('a[data-app-android], a[data-app-ios]').forEach(link => {
-  link.addEventListener('click', e => {
-    const appUrl = isAndroid ? link.dataset.appAndroid : (isIOS ? link.dataset.appIos : '');
-    if (!appUrl) return;
-    e.preventDefault();
-    const fallbackUrl = link.href;
-    const start = Date.now();
-    window.location.href = appUrl;
-    setTimeout(() => {
-      if (Date.now() - start < 1600) {
-        window.location.href = fallbackUrl;
-      }
-    }, 1000);
-  });
-});
+  function drawWheel(){
+    const size = canvas.width, c = size/2, r = size/2-12;
+    ctx.clearRect(0,0,size,size);
+    prizes.forEach((p,i)=>{
+      const start = -Math.PI/2 + i*arc;
+      const end = start+arc;
+      ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,r,start,end);ctx.closePath();
+      ctx.fillStyle=p.color;ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=8;ctx.stroke();
+      ctx.save();ctx.translate(c,c);ctx.rotate(start+arc/2);
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='66px Arial';ctx.fillText(p.emoji,r*.64, -28);
+      ctx.fillStyle=p.text;ctx.font='900 29px Inter,Arial';
+      ctx.fillText(p.name,r*.64,35);
+      ctx.font='800 22px Inter,Arial';ctx.fillText(p.sub,r*.64,70);
+      ctx.restore();
+    });
+    ctx.beginPath();ctx.arc(c,c,r,0,TAU);ctx.strokeStyle='#fff4c8';ctx.lineWidth=13;ctx.stroke();
+    for(let i=0;i<24;i++){const a=i*TAU/24-Math.PI/2;const x=c+Math.cos(a)*(r-7),y=c+Math.sin(a)*(r-7);ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fillStyle=i%2?'#fff':'#ffe08a';ctx.fill();}
+  }
+  drawWheel();
 
-/* Floating stars and dots background */
-const cv = document.getElementById('fx'), cx = cv.getContext('2d');
-let W, H, P = [];
-function size() {
-  const d = Math.min(devicePixelRatio || 1, 2);
-  W = innerWidth; H = innerHeight;
-  cv.width = W * d; cv.height = H * d;
-  cx.setTransform(d, 0, 0, d, 0, 0);
-  P = Array.from({ length: Math.min(46, Math.round(W / 22) + 14) }, (_, i) => ({
-    x: Math.random() * W, y: Math.random() * H, s: 2 + Math.random() * 5,
-    v: .15 + Math.random() * .4, a: Math.random() * 6, star: i % 3 === 0
-  }));
-}
-function draw() {
-  cx.clearRect(0, 0, W, H);
-  P.forEach(p => {
-    p.y -= p.v; p.a += .01; p.x += Math.sin(p.a) * .25;
-    if (p.y < -12) { p.y = H + 12; p.x = Math.random() * W; }
-    cx.fillStyle = p.star ? 'rgba(11,92,255,.28)' : 'rgba(56,189,248,.4)';
-    cx.beginPath();
-    if (p.star) for (let i = 0; i < 10; i++) {
-      const r = i % 2 ? p.s * .5 : p.s * 1.3, a = p.a + i * Math.PI / 5;
-      cx.lineTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r);
-    } else cx.arc(p.x, p.y, p.s * .45, 0, 7);
-    cx.fill();
-  });
-  requestAnimationFrame(draw);
-}
-addEventListener('resize', size);
-size();
-draw();
+  function easeOutQuint(t){return 1-Math.pow(1-t,5)}
+  function showResult(index){
+    const p=prizes[index];
+    document.getElementById('resultEmoji').textContent=p.emoji;
+    document.getElementById('resultKicker').textContent=p.kicker;
+    document.getElementById('resultTitle').textContent=p.title;
+    document.getElementById('resultDesc').textContent=p.desc;
+    document.getElementById('claimBtn').textContent=index===3?'VISIT GALAXY POINT':'CLAIM YOUR GIFT AT STORE';
+    overlay.classList.add('show');
+    if(index!==3) launchConfetti();
+  }
+  function launchConfetti(){
+    const root=document.getElementById('confetti');root.innerHTML='';
+    const colors=['#ffd56a','#42d8ff','#ffffff','#ff6685','#76f0b2','#8d9dff'];
+    for(let i=0;i<105;i++){
+      const bit=document.createElement('i');
+      bit.style.left=(Math.random()*100)+'%';bit.style.background=colors[i%colors.length];
+      bit.style.setProperty('--dur',(2.2+Math.random()*2.2)+'s');
+      bit.style.setProperty('--drift',((Math.random()-.5)*240)+'px');
+      bit.style.setProperty('--rot',(Math.random()*360)+'deg');
+      bit.style.animationDelay=(Math.random()*.45)+'s';root.appendChild(bit);
+    }
+    setTimeout(()=>root.innerHTML='',5200);
+  }
+  function spin(){
+    if(busy)return;
+    busy=true;spinBtn.disabled=true;spinBtn.classList.add('spinning');
+    btnText.textContent='SPINNING...';hint.textContent='THE WHEEL IS PICKING YOUR SURPRISE...';
+    // Each of the four outcomes occupies exactly one quarter of the wheel.
+    const winningIndex=Math.floor(Math.random()*4);
+    const fullTurns=6+Math.floor(Math.random()*3);
+    // Pointer is at top (angle -90deg). Align the center of the chosen sector to it.
+    const targetMod=((-(winningIndex+.5)*arc)%(TAU)+TAU)%TAU;
+    const currentMod=((rotation%TAU)+TAU)%TAU;
+    const delta=((targetMod-currentMod)%TAU+TAU)%TAU;
+    const start=rotation, end=rotation+fullTurns*TAU+delta, duration=5700;
+    const startTime=performance.now();
+    function frame(now){
+      const t=Math.min(1,(now-startTime)/duration);
+      rotation=start+(end-start)*easeOutQuint(t);
+      canvas.style.transform='rotate('+rotation+'rad)';
+      if(t<1){requestAnimationFrame(frame);return}
+      rotation=end;busy=false;spinBtn.disabled=false;spinBtn.classList.remove('spinning');
+      btnText.textContent='SPIN AGAIN';hint.textContent='SHOW YOUR RESULT AT THE GALAXY POINT COUNTER.';
+      showResult(winningIndex);
+    }
+    requestAnimationFrame(frame);
+  }
+  spinBtn.addEventListener('click',spin);
+  closeBtn.addEventListener('click',()=>overlay.classList.remove('show'));
+  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('show')});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')overlay.classList.remove('show')});
+})();
 </script>
 </body>
 </html>
