@@ -4,1448 +4,831 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b5cff">
-<meta name="description" content="GALAXY POINT - Official Links & Exclusive Rewards Program">
-<title>GALAXY POINT | Official Links &amp; Spin &amp; Win</title>
+<meta name="description" content="GALAXY POINT, Kharghar, Navi Mumbai - Official Links & Spin & Win">
+<title>GALAXY POINT | Official Links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #0a1f44;
-    --muted: #4b658e;
-    --blue: #0b5cff;
-    --royal: #1b4b8a;
-    --deep: #0637a8;
-    --sky: #38bdf8;
-    --cyan: #67e8f9;
-    --gold-1: #fff3c4;
-    --gold-2: #f5c542;
-    --gold-3: #b87e14;
-    --line: rgba(11, 92, 255, 0.14);
-  }
+:root{
+  --ink:#0a1f44;
+  --muted:#52678f;
+  --blue:#0b5cff;
+  --deep:#0637a8;
+  --sky:#38bdf8;
+  --line:#d9e6ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Inter,system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#ffffff 0%,#eef5ff 45%,#f4f9ff 75%,#ffffff 100%);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 16px 40px;
+  overflow-x:hidden;
+}
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+/* ---------- real-time animated white & blue background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;width:48vmax;height:48vmax;border-radius:50%;filter:blur(75px);animation:drift 18s ease-in-out infinite alternate}
+.o1{background:#93c5fd;opacity:.55;top:-18vmax;left:-14vmax}
+.o2{background:#7dd3fc;opacity:.5;top:20vh;right:-22vmax;animation-duration:23s;animation-delay:-6s}
+.o3{background:#c7d2fe;opacity:.5;bottom:-22vmax;left:10vw;animation-duration:27s;animation-delay:-11s}
+@keyframes drift{
+  50%{transform:translate(9vw,7vh) scale(1.16)}
+  100%{transform:translate(-7vw,11vh) scale(.92)}
+}
+.orbit-ring{
+  position:absolute;
+  top:14%;left:50%;
+  width:min(760px,135vw);
+  height:min(340px,62vw);
+  transform:translate(-50%,-50%) rotate(-12deg);
+  border-radius:50%;
+  border:2px solid rgba(56,189,248,.35);
+  box-shadow:0 0 38px rgba(11,92,255,.16),inset 0 0 28px rgba(56,189,248,.22);
+  animation:orbitPulse 9s ease-in-out infinite alternate;
+}
+.orbit-ring.r2{
+  top:72%;
+  width:min(680px,125vw);
+  height:min(300px,56vw);
+  transform:translate(-50%,-50%) rotate(14deg);
+  border-color:rgba(11,92,255,.25);
+  animation-duration:12s;
+  animation-direction:alternate-reverse;
+}
+@keyframes orbitPulse{
+  0%{opacity:.55;transform:translate(-50%,-50%) rotate(-14deg) scale(.96)}
+  100%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(1.05)}
+}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.waves{position:absolute;bottom:0;left:0;width:200%;height:150px}
+.waves path{animation:wave 14s linear infinite}
+.waves path+path{animation-duration:22s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(-720px)}}
 
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: linear-gradient(180deg, #ffffff 0%, #edf5ff 46%, #f6faff 100%);
-    min-height: 100vh;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 30px 14px 48px;
-    overflow-x: hidden;
-    position: relative;
-  }
+/* ---------- main container ---------- */
+.container{
+  width:min(420px,100%);
+  text-align:center;
+}
 
-  /* ---------- Real-time Animated Background ---------- */
-  .bg {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background: linear-gradient(180deg, #ffffff 0%, #e7f2ff 52%, #f4f9ff 100%);
-  }
+/* ---------- logo & brand name ---------- */
+.logo-box{
+  position:relative;
+  width:128px;
+  height:128px;
+  margin:0 auto 18px;
+  animation:float 5s ease-in-out infinite;
+}
+.logo-box::before{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border-radius:50%;
+  background:conic-gradient(var(--blue),var(--sky),#fff,var(--deep),var(--blue));
+  animation:spin 6s linear infinite;
+}
+.logo-box::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border-radius:50%;
+  border:2px solid var(--sky);
+  animation:ping 2.6s ease-out infinite;
+}
+.logo{
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#fff;
+  padding:14px;
+  overflow:hidden;
+  box-shadow:0 14px 40px rgba(11,92,255,.22);
+  display:grid;
+  place-items:center;
+}
+.logo svg{width:100%;height:100%}
+.logo img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:14px;
+  background:#fff;
+  opacity:0;
+  transition:opacity .3s;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes ping{to{transform:scale(1.35);opacity:0}}
 
-  .orb {
-    position: absolute;
-    width: 52vmax;
-    height: 52vmax;
-    border-radius: 50%;
-    filter: blur(72px);
-    opacity: 0.48;
-    animation: drift 18s ease-in-out infinite alternate;
-  }
-  .o1 { background: #93c5fd; top: -20vmax; left: -16vmax; }
-  .o2 { background: #7dd3fc; top: 24vh; right: -22vmax; animation-duration: 23s; animation-delay: -6s; }
-  .o3 { background: #c7d2fe; bottom: -22vmax; left: 10vw; animation-duration: 27s; animation-delay: -11s; }
+h1{
+  font-family:Sora,Inter,sans-serif;
+  font-size:clamp(28px,8vw,38px);
+  font-weight:800;
+  letter-spacing:-.02em;
+  margin-bottom:6px;
+  background:linear-gradient(100deg,var(--deep),var(--blue),var(--sky),var(--blue),var(--deep));
+  background-size:250% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:shine 6s linear infinite;
+}
+@keyframes shine{to{background-position:250% center}}
+.tagline{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.4px;
+  color:var(--deep);
+  text-transform:uppercase;
+  margin-bottom:24px;
+  opacity:.82;
+}
 
-  @keyframes drift {
-    50% { transform: translate(8vw, 6vh) scale(1.14); }
-    100% { transform: translate(-6vw, 10vh) scale(0.92); }
-  }
+/* ---------- social links list ---------- */
+.links{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+.link{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:13px 16px;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  text-decoration:none;
+  color:var(--ink);
+  box-shadow:0 10px 26px rgba(11,60,160,.09);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.link:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 34px rgba(11,92,255,.18);
+  border-color:var(--blue);
+}
+.link.done{
+  border-color:#16a34a;
+  background:rgba(240,253,244,.95);
+}
+.icon{
+  width:46px;
+  height:46px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  color:#fff;
+  transition:transform .3s;
+}
+.icon svg{width:24px;height:24px}
+.link:hover .icon{transform:scale(1.07) rotate(-4deg)}
+.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.yt{background:#ff0000}
+.fb{background:#1877f2}
+.gr{background:#fff;border:1px solid #e2e8f0;box-shadow:0 4px 10px rgba(0,0,0,.06)}
 
-  /* Rotating orbital light rings */
-  .orbit-ring {
-    position: absolute;
-    left: 50%;
-    border-radius: 50%;
-    pointer-events: none;
-    border: 2px solid transparent;
-    border-top-color: rgba(56, 189, 248, 0.52);
-    border-right-color: rgba(11, 92, 255, 0.25);
-    box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
-  }
-  .ring-top {
-    top: -120px;
-    width: 560px;
-    height: 560px;
-    transform: translateX(-50%) rotate(0deg);
-    animation: orbitSpin 20s linear infinite;
-  }
-  .ring-bot {
-    bottom: -160px;
-    width: 620px;
-    height: 620px;
-    border-top-color: rgba(103, 232, 249, 0.45);
-    border-left-color: rgba(11, 92, 255, 0.22);
-    border-right-color: transparent;
-    transform: translateX(-50%) rotate(0deg);
-    animation: orbitSpinRev 26s linear infinite;
-  }
-  @keyframes orbitSpin {
-    to { transform: translateX(-50%) rotate(360deg); }
-  }
-  @keyframes orbitSpinRev {
-    to { transform: translateX(-50%) rotate(-360deg); }
-  }
+.link-text{text-align:left;min-width:0}
+.name{
+  display:block;
+  font-family:Sora,Inter,sans-serif;
+  font-size:16px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.2;
+}
+.sub{
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  margin-top:2px;
+}
+.link.done .sub{color:#15803d}
+.right-meta{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.stars{
+  color:#f59e0b;
+  font-size:12px;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+.arrow{
+  color:var(--blue);
+  font-size:18px;
+  font-weight:800;
+  transition:transform .25s;
+}
+.link:hover .arrow{transform:translateX(4px)}
 
-  #fx {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
+/* ---------- Spin & Win section ---------- */
+.spin-section{
+  margin:26px 0 0;
+  padding:22px 15px 20px;
+  border-radius:24px;
+  background:linear-gradient(155deg,#071b42,#0b3475 58%,#0851a8);
+  color:#fff;
+  box-shadow:0 20px 44px rgba(5,35,92,.26);
+  border:1px solid rgba(255,255,255,.22);
+  overflow:hidden;
+  position:relative;
+}
+.spin-section:before{
+  content:"";
+  position:absolute;
+  width:240px;height:240px;
+  border-radius:50%;
+  background:#38bdf8;
+  opacity:.16;
+  filter:blur(70px);
+  top:-130px;right:-80px;
+  pointer-events:none;
+}
+.spin-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 12px;
+  border-radius:30px;
+  border:1px solid rgba(255,232,161,.4);
+  background:rgba(255,255,255,.1);
+  color:#ffe7a0;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.spin-heading{
+  font:800 30px/1.05 Sora,Inter,sans-serif;
+  letter-spacing:-1px;
+  margin:12px 0 7px;
+  background:linear-gradient(90deg,#fff,#ffe8a3,#fff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.spin-intro{font-size:11px;line-height:1.55;color:#cfe3fc;margin:0 auto 15px;max-width:320px}
+.spin-progress{
+  position:relative;z-index:1;
+  padding:10px 11px 9px;
+  border:1px solid #ffffff28;
+  border-radius:13px;
+  background:#ffffff10;
+  margin:0 0 16px;
+  text-align:left;
+}
+.spin-progress-top{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#eaf6ff;font-size:10px;font-weight:700;margin-bottom:8px}
+.spin-progress-top strong{color:#ffe19a;font-variant-numeric:tabular-nums}
+.progress-track{height:7px;border-radius:20px;background:#ffffff25;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#38d8ff,#ffe08a);border-radius:20px;transition:width .35s ease}
 
-  .waves {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 200%;
-    height: 140px;
-  }
-  .waves path {
-    animation: waveMove 16s linear infinite;
-  }
-  .waves path + path {
-    animation-duration: 24s;
-    animation-direction: reverse;
-  }
-  @keyframes waveMove {
-    to { transform: translateX(-720px); }
-  }
+.spin-prizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 18px}
+.spin-prize{
+  min-width:0;
+  padding:8px 4px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.1);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.prize-thumb{
+  width:42px;height:42px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  margin-bottom:5px;
+  overflow:hidden;
+  background:rgba(255,255,255,.95);
+  box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+.prize-thumb.dark{background:#091120}
+.prize-thumb.emoji-bg{background:rgba(255,255,255,.12);box-shadow:none;font-size:24px}
+.prize-thumb img{width:100%;height:100%;object-fit:contain;padding:2px}
+.spin-prize b{display:block;color:#fff;font-size:8.5px;line-height:1.2}
+.spin-prize small{display:block;color:#bfe0ff;font-size:7.5px;font-weight:700;margin-top:3px}
 
-  /* ---------- Main Centered Container ---------- */
-  .container {
-    width: 100%;
-    max-width: 420px;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
+.spin-wheel-wrap{position:relative;width:min(76vw,310px);aspect-ratio:1;margin:0 auto 18px;filter:drop-shadow(0 14px 22px #00102c99)}
+.spin-wheel-halo{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(#36d7ff,#fff0b5,#1765dc,#36d7ff);animation:spinHalo 12s linear infinite}
+@keyframes spinHalo{to{transform:rotate(360deg)}}
+.spin-wheel-frame{
+  position:absolute;inset:0;padding:7px;border-radius:50%;
+  background:linear-gradient(140deg,#fff0b6,#a66b18 28%,#fff0b6 52%,#9d6316 75%,#ffe6a0);
+  box-shadow:inset 0 0 0 2px #fff9;
+}
+#gpWheel{display:block;width:100%;height:100%;border-radius:50%;transform:rotate(0rad);will-change:transform}
+.spin-pointer{
+  position:absolute;z-index:3;left:50%;top:-10px;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:15px solid transparent;
+  border-right:15px solid transparent;
+  border-top:31px solid #fff2c1;
+  filter:drop-shadow(0 4px 3px #0008);
+}
+.spin-pointer:after{
+  content:"";position:absolute;left:-7px;top:-30px;
+  border-left:7px solid transparent;border-right:7px solid transparent;border-top:15px solid #dc9b2f;
+}
+.spin-center{
+  position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:24%;height:24%;
+  display:grid;place-items:center;
+  border-radius:50%;
+  border:4px solid #f9df91;
+  background:#fff;
+  padding:6px;
+  box-shadow:0 6px 16px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+.spin-center svg{width:100%;height:100%}
+.spin-center img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;padding:6px;background:#fff;
+  opacity:0;transition:opacity .3s;
+}
 
-  /* ---------- Header & Metallic GP Logo ---------- */
-  .logo-box {
-    position: relative;
-    width: 124px;
-    height: 124px;
-    margin: 0 auto 16px;
-    animation: floatLogo 5s ease-in-out infinite;
-  }
-  .logo-box::before {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    background: conic-gradient(#0b5cff, #38bdf8, #e0f2fe, #0637a8, #67e8f9, #0b5cff);
-    animation: spinRing 6s linear infinite;
-    box-shadow: 0 0 26px rgba(56, 189, 248, 0.48);
-  }
-  .logo-box::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border-radius: 50%;
-    border: 2px solid rgba(56, 189, 248, 0.72);
-    animation: pingRing 2.8s ease-out infinite;
-  }
-  .logo {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f0f6ff 72%, #dbeafe 100%);
-    padding: 15px;
-    border: 3px solid #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 14px 34px rgba(11, 92, 255, 0.2), inset 0 2px 6px rgba(255, 255, 255, 0.9);
-  }
-  .logo svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
+.gp-spin-btn{
+  position:relative;
+  width:min(100%,275px);
+  min-height:52px;
+  border:0;
+  border-radius:14px;
+  padding:13px 20px;
+  background:linear-gradient(110deg,#ffe8a1,#ffbd43 48%,#ffe7a0);
+  color:#382006;
+  font:800 13.5px Sora,Inter;
+  letter-spacing:.7px;
+  cursor:pointer;
+  box-shadow:0 6px 0 #9c5b13,0 12px 22px #0005;
+  transition:transform .18s,filter .18s;
+}
+.gp-spin-btn:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-2px)}
+.gp-spin-btn:disabled{cursor:not-allowed;filter:grayscale(.45);opacity:.65;box-shadow:0 4px 0 #6d5b38}
+.spin-lock-note{font-size:10px;line-height:1.5;color:#c9e0fa;margin:12px auto 0;max-width:310px}
+.spin-lock-note strong{color:#ffe29a}
 
-  @keyframes spinRing { to { transform: rotate(360deg); } }
-  @keyframes floatLogo { 50% { transform: translateY(-6px); } }
-  @keyframes pingRing { to { transform: scale(1.3); opacity: 0; } }
+/* ---------- result modal & confetti ---------- */
+.gp-result-overlay{
+  position:fixed;inset:0;z-index:1000;
+  display:grid;place-items:center;padding:18px;
+  background:#020b1bd9;backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;transition:.3s;
+}
+.gp-result-overlay.show{opacity:1;visibility:visible}
+.gp-result-card{
+  width:min(100%,350px);
+  padding:26px 20px 20px;
+  border-radius:24px;
+  text-align:center;color:#fff;
+  background:radial-gradient(circle at 50% 0%,#276ac1,#102e61 58%,#091b3a);
+  border:1px solid #ffffff40;
+  box-shadow:0 25px 70px #0009;
+  transform:translateY(20px) scale(.96);
+  transition:transform .35s;
+}
+.gp-result-overlay.show .gp-result-card{transform:translateY(0) scale(1)}
+.gp-result-emoji{font-size:52px}
+.gp-result-kicker{margin:8px 0;color:#a9e9ff;font-size:9px;font-weight:800;letter-spacing:2px}
+.gp-result-title{font:800 24px Sora;margin:0 0 8px}
+.gp-result-desc{font-size:11.5px;line-height:1.6;color:#c5d8f4;margin:0 0 18px}
+.gp-result-close{
+  width:100%;min-height:44px;
+  border:1px solid #ffffff38;border-radius:12px;
+  background:#ffffff16;color:#fff;font-weight:800;cursor:pointer;
+}
+.gp-confetti{position:fixed;inset:0;z-index:1001;overflow:hidden;pointer-events:none}
+.gp-confetti i{position:absolute;top:-15px;width:7px;height:12px;border-radius:2px;animation:gpFall var(--dur) linear forwards}
+@keyframes gpFall{to{transform:translate3d(var(--drift),110vh,0) rotate(780deg);opacity:.1}}
 
-  h1 {
-    font-size: clamp(28px, 8vw, 38px);
-    font-weight: 900;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
-    margin-bottom: 8px;
-    background: linear-gradient(100deg, #062a7a 0%, #0b5cff 38%, #38bdf8 54%, #0b5cff 74%, #062a7a 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: textShine 6s linear infinite;
-  }
-  @keyframes textShine { to { background-position: 250% center; } }
-
-  .brand-subtitle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 24px;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    color: #0f2c5c;
-    text-transform: uppercase;
-  }
-  .brand-subtitle::before,
-  .brand-subtitle::after {
-    content: "";
-    flex: 1;
-    max-width: 42px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(11, 92, 255, 0.38));
-  }
-  .brand-subtitle::after {
-    background: linear-gradient(90deg, rgba(11, 92, 255, 0.38), transparent);
-  }
-
-  /* ---------- Frosted-Glass White Social Link Cards ---------- */
-  .links {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .link {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 13px 16px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    text-decoration: none;
-    color: var(--ink);
-    text-align: left;
-    box-shadow: 0 8px 24px rgba(11, 60, 160, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    cursor: pointer;
-  }
-  .link:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.99);
-    box-shadow: 0 14px 30px rgba(11, 92, 255, 0.16);
-    border-color: rgba(11, 92, 255, 0.45);
-  }
-  .link:active {
-    transform: translateY(-1px);
-  }
-  .link.visited {
-    border-color: rgba(16, 185, 129, 0.5);
-    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
-  }
-
-  .icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    flex: none;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(11, 60, 160, 0.16);
-    transition: transform 0.25s ease;
-  }
-  .link:hover .icon {
-    transform: scale(1.06) rotate(-4deg);
-  }
-  .icon svg {
-    width: 24px;
-    height: 24px;
-    display: block;
-  }
-  .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-  .yt { background: #ff0000; }
-  .fb { background: #1877f2; }
-  .gr {
-    background: #ffffff;
-    border: 1px solid rgba(11, 92, 255, 0.16);
-    box-shadow: 0 4px 12px rgba(11, 60, 160, 0.1);
-  }
-  .gr svg { width: 26px; height: 26px; }
-
-  .link-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .name {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.2;
-  }
-  .sub {
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .link.visited .sub {
-    color: #059669;
-    font-weight: 700;
-  }
-
-  .link-right {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: none;
-  }
-  .g-stars {
-    color: #f59e0b;
-    font-size: 13px;
-    letter-spacing: 1px;
-    line-height: 1;
-  }
-  .arrow {
-    color: var(--blue);
-    font-size: 18px;
-    font-weight: 800;
-    transition: transform 0.22s ease;
-  }
-  .link:hover .arrow {
-    transform: translateX(4px);
-  }
-  .check-badge {
-    display: none;
-    padding: 3px 9px;
-    border-radius: 20px;
-    background: #10b981;
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 800;
-    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
-  }
-  .link.visited .check-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-  }
-  .link.visited .arrow {
-    display: none;
-  }
-
-  /* ---------- Spin & Win Royal Blue Glassmorphic Card ---------- */
-  .spin-section {
-    margin-top: 26px;
-    padding: 24px 15px 22px;
-    border-radius: 26px;
-    background: linear-gradient(160deg, #1b4b8a 0%, #0d2a5c 52%, #07193a 100%);
-    color: #ffffff;
-    box-shadow: 0 22px 48px rgba(7, 25, 58, 0.34), 0 0 0 1px rgba(103, 232, 249, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    overflow: hidden;
-    position: relative;
-  }
-  .spin-section::before {
-    content: "";
-    position: absolute;
-    width: 240px;
-    height: 240px;
-    border-radius: 50%;
-    background: #38bdf8;
-    opacity: 0.16;
-    filter: blur(68px);
-    top: -120px;
-    right: -80px;
-    pointer-events: none;
-  }
-  .spin-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 30px;
-    border: 1px solid rgba(245, 197, 66, 0.55);
-    background: rgba(245, 197, 66, 0.12);
-    color: #ffe69b;
-    font-size: 9.5px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-  .spin-heading {
-    font-size: 31px;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
-    margin: 12px 0 8px;
-    background: linear-gradient(180deg, #fff9db 0%, #ffd875 60%, #e0a82e 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .spin-intro {
-    font-size: 11.5px;
-    line-height: 1.55;
-    color: #cfe2fa;
-    margin: 0 auto 16px;
-    max-width: 320px;
-  }
-
-  /* Progress Bar */
-  .spin-progress {
-    position: relative;
-    z-index: 1;
-    padding: 11px 12px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.08);
-    margin-bottom: 16px;
-    text-align: left;
-  }
-  .spin-progress-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    color: #eaf6ff;
-    font-size: 10.5px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .spin-progress-top strong {
-    color: #ffe19a;
-    font-variant-numeric: tabular-nums;
-  }
-  .progress-track {
-    height: 7px;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.18);
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    border-radius: 20px;
-    background: linear-gradient(90deg, #38bdf8, #67e8f9, #ffe08a);
-    box-shadow: 0 0 10px rgba(103, 232, 249, 0.55);
-    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* 4 Prize Preview Cards */
-  .spin-prizes {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 7px;
-    margin-bottom: 20px;
-    position: relative;
-    z-index: 1;
-  }
-  .spin-prize {
-    min-width: 0;
-    padding: 9px 4px 8px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .prize-visual {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 6px;
-    border-radius: 11px;
-    overflow: hidden;
-  }
-  .prize-visual.pv-dark {
-    background: #0a1020;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  .prize-visual.pv-light {
-    background: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    padding: 2px;
-  }
-  .prize-visual svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .prize-emoji {
-    font-size: 32px;
-    line-height: 1;
-  }
-  .spin-prize b {
-    display: block;
-    color: #ffffff;
-    font-size: 8.5px;
-    line-height: 1.25;
-  }
-  .spin-prize small {
-    display: block;
-    color: #bdd7f5;
-    font-size: 7.5px;
-    font-weight: 700;
-    margin-top: 3px;
-  }
-
-  /* Golden-Rimmed 4-Sector Wheel */
-  .spin-wheel-wrap {
-    position: relative;
-    width: min(78vw, 310px);
-    aspect-ratio: 1 / 1;
-    margin: 0 auto 20px;
-    filter: drop-shadow(0 16px 26px rgba(0, 8, 28, 0.65));
-  }
-  .spin-wheel-halo {
-    position: absolute;
-    inset: -7px;
-    border-radius: 50%;
-    background: conic-gradient(#38bdf8, #ffe8a1, #1b4b8a, #67e8f9, #f5c542, #38bdf8);
-    animation: spinHalo 14s linear infinite;
-    opacity: 0.78;
-  }
-  @keyframes spinHalo { to { transform: rotate(360deg); } }
-
-  .spin-wheel-frame {
-    position: absolute;
-    inset: 0;
-    padding: 9px;
-    border-radius: 50%;
-    background: linear-gradient(145deg, #fff3c4 0%, #b87e14 26%, #ffe79b 50%, #94600e 76%, #fff0b8 100%);
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.78), 0 0 18px rgba(245, 197, 66, 0.3);
-  }
-
-  #gpWheel {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    transform: rotate(0rad);
-    will-change: transform;
-  }
-
-  .spin-pointer {
-    position: absolute;
-    z-index: 4;
-    left: 50%;
-    top: -11px;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-top: 32px solid #fff2c1;
-    filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.5));
-  }
-  .spin-pointer::after {
-    content: "";
-    position: absolute;
-    left: -8px;
-    top: -30px;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-top: 18px solid #d49422;
-  }
-
-  /* Center Hub with GP Monogram SVG */
-  .spin-center {
-    position: absolute;
-    z-index: 3;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 24%;
-    height: 24%;
-    border-radius: 50%;
-    border: 4px solid #fff2c2;
-    background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f1f5f9 80%, #dbeafe 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.9);
-  }
-  .spin-center svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  /* 3D Gold Spin Button */
-  .gp-spin-btn {
-    position: relative;
-    z-index: 2;
-    width: min(100%, 286px);
-    min-height: 52px;
-    border-radius: 14px;
-    padding: 13px 20px;
-    background: linear-gradient(110deg, #fff0b3 0%, #f5c542 48%, #ffe694 100%);
-    border: 1px solid #fff6d1;
-    color: #2e1904;
-    font-size: 13.5px;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    box-shadow: 0 6px 0 #9c6510, 0 12px 24px rgba(0, 0, 0, 0.35);
-    transition: transform 0.18s ease, filter 0.18s ease;
-  }
-  .gp-spin-btn:hover:not(:disabled) {
-    filter: brightness(1.06);
-    transform: translateY(-2px);
-  }
-  .gp-spin-btn:disabled {
-    cursor: not-allowed;
-    background: rgba(255, 255, 255, 0.09);
-    border: 1px solid rgba(245, 197, 66, 0.55);
-    color: #ffe69b;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-    opacity: 0.92;
-  }
-
-  .spin-lock-note {
-    font-size: 10.5px;
-    line-height: 1.5;
-    color: #bfd7f4;
-    margin: 12px auto 0;
-    max-width: 315px;
-    position: relative;
-    z-index: 1;
-  }
-  .spin-lock-note strong {
-    color: #ffe29a;
-  }
-
-  /* ---------- Result Modal & Confetti ---------- */
-  .gp-result-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: grid;
-    place-items: center;
-    padding: 18px;
-    background: rgba(2, 11, 27, 0.82);
-    backdrop-filter: blur(10px);
-    opacity: 0;
-    visibility: hidden;
-    transition: 0.3s ease;
-  }
-  .gp-result-overlay.show {
-    opacity: 1;
-    visibility: visible;
-  }
-  .gp-result-card {
-    width: min(100%, 350px);
-    padding: 28px 22px 22px;
-    border-radius: 24px;
-    text-align: center;
-    color: #ffffff;
-    background: radial-gradient(circle at 50% 0%, #276ac1, #102e61 58%, #091b3a);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
-    transform: translateY(20px) scale(0.96);
-    transition: transform 0.35s ease;
-  }
-  .gp-result-overlay.show .gp-result-card {
-    transform: translateY(0) scale(1);
-  }
-  .gp-result-visual {
-    width: 92px;
-    height: 92px;
-    margin: 0 auto 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    overflow: hidden;
-    font-size: 54px;
-    line-height: 1;
-  }
-  .gp-result-visual.res-dark {
-    background: #0a1020;
-    border: 2px solid rgba(255, 255, 255, 0.28);
-  }
-  .gp-result-visual.res-light {
-    background: #ffffff;
-    padding: 6px;
-    border: 2px solid rgba(245, 197, 66, 0.78);
-  }
-  .gp-result-visual svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .gp-result-kicker {
-    margin: 6px 0;
-    color: #ffe29a;
-    font-size: 9.5px;
-    font-weight: 800;
-    letter-spacing: 2px;
-  }
-  .gp-result-title {
-    font-size: 24px;
-    font-weight: 900;
-    margin: 0 0 8px;
-  }
-  .gp-result-desc {
-    font-size: 12px;
-    line-height: 1.6;
-    color: #c5d8f4;
-    margin: 0 0 20px;
-  }
-  .gp-result-close {
-    width: 100%;
-    min-height: 44px;
-    border: 1px solid rgba(255, 255, 255, 0.34);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-  }
-  .gp-result-close:hover {
-    background: rgba(255, 255, 255, 0.24);
-  }
-
-  .gp-confetti {
-    position: fixed;
-    inset: 0;
-    z-index: 1001;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .gp-confetti i {
-    position: absolute;
-    top: -16px;
-    width: 7px;
-    height: 12px;
-    border-radius: 2px;
-    animation: gpFall var(--dur) linear forwards;
-  }
-  @keyframes gpFall {
-    to {
-      transform: translate3d(var(--drift), 110vh, 0) rotate(780deg);
-      opacity: 0.1;
-    }
-  }
-
-  @media (max-width: 370px) {
-    .spin-section { padding: 20px 10px 18px; }
-    .spin-wheel-wrap { width: min(82vw, 286px); }
-    .spin-prize b, .spin-prize small { font-size: 7px; }
-    .g-stars { font-size: 11px; letter-spacing: 0; }
-  }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #fx{display:none}
+}
 </style>
 </head>
 <body>
 
-  <!-- Fixed Real-Time Animated White & Blue Background -->
-  <div class="bg" aria-hidden="true">
-    <div class="orb o1"></div>
-    <div class="orb o2"></div>
-    <div class="orb o3"></div>
-    <div class="orbit-ring ring-top"></div>
-    <div class="orbit-ring ring-bot"></div>
-    <svg class="waves" viewBox="0 0 2880 150" preserveAspectRatio="none">
-      <path fill="#0b5cff" opacity="0.07" d="M0 80 Q180 20 360 80 T720 80 T1080 80 T1440 80 T1800 80 T2160 80 T2520 80 T2880 80 V150 H0Z"/>
-      <path fill="#38bdf8" opacity="0.12" d="M0 100 Q180 150 360 100 T720 100 T1080 100 T1440 100 T1800 100 T2160 100 T2520 100 T2880 100 V150 H0Z"/>
-    </svg>
-    <canvas id="fx"></canvas>
+<div class="bg" aria-hidden="true">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="orbit-ring"></div>
+  <div class="orbit-ring r2"></div>
+  <svg class="waves" viewBox="0 0 2880 150" preserveAspectRatio="none">
+    <path fill="#0b5cff" opacity=".08" d="M0 80 Q180 20 360 80 T720 80 T1080 80 T1440 80 T1800 80 T2160 80 T2520 80 T2880 80 V150 H0Z"/>
+    <path fill="#38bdf8" opacity=".14" d="M0 100 Q180 150 360 100 T720 100 T1080 100 T1440 100 T1800 100 T2160 100 T2520 100 T2880 100 V150 H0Z"/>
+  </svg>
+  <canvas id="fx"></canvas>
+</div>
+
+<main class="container">
+  <div class="logo-box">
+    <div class="logo">
+      <svg viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GALAXY POINT GP Logo">
+        <path fill="#111111" d="M 38 118 C 32 70 66 36 126 36 L 266 36 C 312 36 334 62 334 94 C 334 128 308 150 264 150 L 214 150 L 214 182 L 178 182 L 178 114 L 262 114 C 282 114 294 106 294 93 C 294 80 282 72 262 72 L 122 72 C 78 72 52 90 38 118 Z"/>
+        <path fill="#1F4172" d="M 42 126 C 52 108 66 96 84 89 L 76 116 C 72 134 86 146 112 146 L 136 146 L 136 122 L 94 122 L 114 96 L 166 96 L 166 182 L 110 182 C 66 182 40 158 42 126 Z"/>
+      </svg>
+      <img src="logo.png" alt="GALAXY POINT" onload="this.style.opacity=1" onerror="this.remove()">
+    </div>
   </div>
 
-  <!-- Main Centered Content -->
-  <main class="container">
-    <!-- Header & GP Logo -->
-    <div class="logo-box">
-      <div class="logo">
-        <svg viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GALAXY POINT GP Logo">
-          <path fill="#111111" d="M 38 118 C 32 70 66 36 126 36 L 266 36 C 312 36 334 62 334 94 C 334 128 308 150 264 150 L 214 150 L 214 182 L 178 182 L 178 114 L 262 114 C 282 114 294 106 294 93 C 294 80 282 72 262 72 L 122 72 C 78 72 52 90 38 118 Z"/>
-          <path fill="#1F4172" d="M 42 126 C 52 108 66 96 84 89 L 76 116 C 72 134 86 146 112 146 L 136 146 L 136 122 L 94 122 L 114 96 L 166 96 L 166 182 L 110 182 C 66 182 40 158 42 126 Z"/>
+  <h1>GALAXY POINT</h1>
+  <div class="tagline">✦ EXCLUSIVE REWARDS PROGRAM ✦</div>
+
+  <nav class="links" aria-label="Social Links">
+    <a class="link" data-required-link
+       href="https://www.instagram.com/galaxy_pointt26?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw%3D%3D"
+       data-app-android="intent://instagram.com/_u/galaxy_pointt26/#Intent;package=com.instagram.android;scheme=https;end"
+       data-app-ios="instagram://user?username=galaxy_pointt26"
+       target="_blank" rel="noopener noreferrer">
+      <span class="icon ig">
+        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
         </svg>
+      </span>
+      <span class="link-text">
+        <span class="name">Instagram</span>
+        <span class="sub">Visit to unlock</span>
+      </span>
+      <span class="right-meta"><span class="arrow">→</span></span>
+    </a>
+
+    <a class="link" data-required-link
+       href="https://www.youtube.com/@Galaxy_Pointt"
+       data-app-android="intent://www.youtube.com/@Galaxy_Pointt#Intent;package=com.google.android.youtube;scheme=https;end"
+       data-app-ios="youtube://www.youtube.com/@Galaxy_Pointt"
+       target="_blank" rel="noopener noreferrer">
+      <span class="icon yt">
+        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </span>
+      <span class="link-text">
+        <span class="name">YouTube</span>
+        <span class="sub">Visit to unlock</span>
+      </span>
+      <span class="right-meta"><span class="arrow">→</span></span>
+    </a>
+
+    <a class="link" data-required-link
+       href="https://www.facebook.com/profile.php?id=61564504002027"
+       data-app-android="intent://profile/61564504002027#Intent;package=com.facebook.katana;scheme=fb;end"
+       data-app-ios="fb://profile/61564504002027"
+       target="_blank" rel="noopener noreferrer">
+      <span class="icon fb">
+        <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </span>
+      <span class="link-text">
+        <span class="name">Facebook</span>
+        <span class="sub">Visit to unlock</span>
+      </span>
+      <span class="right-meta"><span class="arrow">→</span></span>
+    </a>
+
+    <a class="link" data-required-link
+       href="https://www.google.com/search?sca_esv=08120c09c120fa9d&sxsrf=AKL5yDj37oZ0rHMGOkz-YYbTu3uNUEnMxg:1798811164344&q=%F0%9D%90%86%F0%9D%90%9A%F0%9D%90%A5%F0%9D%90%9A%F0%9D%90%B1%F0%9D%90%B2+%F0%9D%90%8F%F0%9D%90%A8%F0%9D%90%A2%F0%9D%90%A7%F0%9D%90%AD+reviews&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c2_I7v6dtbH3zjK-UqvWOTaO7Jjr_sceAMlW4fD9HMmQ5j9W-mtJ_lri1G6NgpvXUPaxHnx1iK48DLPE-Au0YbFR2f0D9DRTRbUybk1fX3RDJnKOHYz3D-6m9XZA2S64-BoMS6w%3D&sa=X&sqi=2&ved=2ahUKEwiNzt_jpYCZAxWmmeEIHQmMBGcQyNoBKAB6BAgoEAA&ictx=1&biw=1440&bih=731&dpr=2"
+       target="_blank" rel="noopener noreferrer">
+      <span class="icon gr">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+        </svg>
+      </span>
+      <span class="link-text">
+        <span class="name">Google Review</span>
+        <span class="sub">Visit to unlock</span>
+      </span>
+      <span class="right-meta">
+        <span class="stars" aria-label="5 stars">★★★★★</span>
+        <span class="arrow">→</span>
+      </span>
+    </a>
+  </nav>
+
+  <section class="spin-section" aria-label="Galaxy Point Spin and Win">
+    <div class="spin-eyebrow">✦ CUSTOMER REWARDS ✦</div>
+    <h2 class="spin-heading">SPIN &amp; WIN</h2>
+    <p class="spin-intro">Connect with Galaxy Point on all platforms above. Once you have opened every link, your lucky wheel will unlock!</p>
+    <div class="spin-progress" aria-live="polite">
+      <div class="spin-progress-top">
+        <span id="gpProgressText">Complete all 4 steps to unlock</span>
+        <strong id="gpProgressCount">0 / 4</strong>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="gpProgressFill"></div></div>
+    </div>
+
+    <div class="spin-prizes" aria-label="Possible rewards">
+      <div class="spin-prize">
+        <span class="prize-thumb dark">
+          <img src="image_6163c5.jpg" alt="Tempered Glass" onerror="this.parentElement.innerHTML='📱'">
+        </span>
+        <b>Tempered Glass</b><small>₹99 VALUE</small>
+      </div>
+      <div class="spin-prize">
+        <span class="prize-thumb">
+          <img src="image_616384.png" alt="Neckband" onerror="this.parentElement.innerHTML='🎧'">
+        </span>
+        <b>Neckband</b><small>₹199 VALUE</small>
+      </div>
+      <div class="spin-prize">
+        <span class="prize-thumb">
+          <img src="image_616020.jpg" alt="Redmi Buds 5" onerror="this.parentElement.innerHTML='🎵'">
+        </span>
+        <b>Redmi Buds 5</b><small>₹999 VALUE</small>
+      </div>
+      <div class="spin-prize">
+        <span class="prize-thumb emoji-bg">🤞</span>
+        <b>Better Luck</b><small>NEXT TIME</small>
       </div>
     </div>
 
-    <h1>GALAXY POINT</h1>
-    <div class="brand-subtitle">✦ EXCLUSIVE REWARDS PROGRAM ✦</div>
-
-    <!-- 4 Frosted-Glass Social Link Cards -->
-    <nav class="links" aria-label="Social Links">
-      <a class="link" href="#" data-required-link>
-        <span class="icon ig">
-          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    <div class="spin-wheel-wrap">
+      <div class="spin-wheel-halo"></div>
+      <div class="spin-wheel-frame">
+        <div class="spin-pointer"></div>
+        <canvas id="gpWheel" width="900" height="900" aria-label="Four equal prize wheel"></canvas>
+        <div class="spin-center">
+          <svg viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path fill="#111111" d="M 38 118 C 32 70 66 36 126 36 L 266 36 C 312 36 334 62 334 94 C 334 128 308 150 264 150 L 214 150 L 214 182 L 178 182 L 178 114 L 262 114 C 282 114 294 106 294 93 C 294 80 282 72 262 72 L 122 72 C 78 72 52 90 38 118 Z"/>
+            <path fill="#1F4172" d="M 42 126 C 52 108 66 96 84 89 L 76 116 C 72 134 86 146 112 146 L 136 146 L 136 122 L 94 122 L 114 96 L 166 96 L 166 182 L 110 182 C 66 182 40 158 42 126 Z"/>
           </svg>
-        </span>
-        <span class="link-text">
-          <span class="name">Instagram</span>
-          <span class="sub">Visit to unlock</span>
-        </span>
-        <span class="link-right">
-          <span class="check-badge">✓ Opened</span>
-          <span class="arrow">→</span>
-        </span>
-      </a>
-
-      <a class="link" href="#" data-required-link>
-        <span class="icon yt">
-          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-        </span>
-        <span class="link-text">
-          <span class="name">YouTube</span>
-          <span class="sub">Visit to unlock</span>
-        </span>
-        <span class="link-right">
-          <span class="check-badge">✓ Opened</span>
-          <span class="arrow">→</span>
-        </span>
-      </a>
-
-      <a class="link" href="#" data-required-link>
-        <span class="icon fb">
-          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-          </svg>
-        </span>
-        <span class="link-text">
-          <span class="name">Facebook</span>
-          <span class="sub">Visit to unlock</span>
-        </span>
-        <span class="link-right">
-          <span class="check-badge">✓ Opened</span>
-          <span class="arrow">→</span>
-        </span>
-      </a>
-
-      <a class="link" href="#" data-required-link>
-        <span class="icon gr">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
-        </span>
-        <span class="link-text">
-          <span class="name">Google Review</span>
-          <span class="sub">Visit to unlock</span>
-        </span>
-        <span class="link-right">
-          <span class="g-stars" aria-label="5 stars">★★★★★</span>
-          <span class="check-badge">✓ Opened</span>
-          <span class="arrow">→</span>
-        </span>
-      </a>
-    </nav>
-
-    <!-- Spin & Win Royal Blue Card -->
-    <section class="spin-section" aria-label="Galaxy Point Spin and Win">
-      <div class="spin-eyebrow">✦ CUSTOMER REWARDS ✦</div>
-      <h2 class="spin-heading">SPIN &amp; WIN</h2>
-      <p class="spin-intro">Connect with Galaxy Point on all platforms above. Once you have opened every link, your lucky wheel will unlock!</p>
-
-      <div class="spin-progress" aria-live="polite">
-        <div class="spin-progress-top">
-          <span id="gpProgressText">Complete all 4 steps to unlock</span>
-          <strong id="gpProgressCount">0 / 4</strong>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="gpProgressFill"></div>
+          <img src="logo.png" alt="GP" onload="this.style.opacity=1" onerror="this.remove()">
         </div>
       </div>
-
-      <!-- 4 Prize Preview Cards (Crisp Inline SVGs) -->
-      <div class="spin-prizes" aria-label="Possible rewards">
-        <div class="spin-prize">
-          <div class="prize-visual pv-dark" id="pv-glass"></div>
-          <b>Tempered Glass</b>
-          <small>₹99 VALUE</small>
-        </div>
-        <div class="spin-prize">
-          <div class="prize-visual pv-light" id="pv-neckband"></div>
-          <b>Neckband</b>
-          <small>₹199 VALUE</small>
-        </div>
-        <div class="spin-prize">
-          <div class="prize-visual pv-light" id="pv-buds"></div>
-          <b>Redmi Buds 5</b>
-          <small>₹999 VALUE</small>
-        </div>
-        <div class="spin-prize">
-          <div class="prize-visual"><span class="prize-emoji" aria-hidden="true">🤞</span></div>
-          <b>Better Luck</b>
-          <small>NEXT TIME</small>
-        </div>
-      </div>
-
-      <!-- Golden-Rimmed 4-Sector Wheel -->
-      <div class="spin-wheel-wrap">
-        <div class="spin-wheel-halo"></div>
-        <div class="spin-wheel-frame">
-          <div class="spin-pointer"></div>
-          <canvas id="gpWheel" width="900" height="900" aria-label="Four equal prize wheel"></canvas>
-          <div class="spin-center" aria-label="GALAXY POINT">
-            <svg viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fill="#111111" d="M 38 118 C 32 70 66 36 126 36 L 266 36 C 312 36 334 62 334 94 C 334 128 308 150 264 150 L 214 150 L 214 182 L 178 182 L 178 114 L 262 114 C 282 114 294 106 294 93 C 294 80 282 72 262 72 L 122 72 C 78 72 52 90 38 118 Z"/>
-              <path fill="#1F4172" d="M 42 126 C 52 108 66 96 84 89 L 76 116 C 72 134 86 146 112 146 L 136 146 L 136 122 L 94 122 L 114 96 L 166 96 L 166 182 L 110 182 C 66 182 40 158 42 126 Z"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <button class="gp-spin-btn" id="gpSpinBtn" type="button" disabled>🔒 COMPLETE ALL LINKS FIRST</button>
-      <p class="spin-lock-note" id="gpLockNote">Open Instagram, YouTube, Facebook and Google Review above to unlock the wheel.</p>
-    </section>
-  </main>
-
-  <!-- Result Modal Popup -->
-  <div class="gp-result-overlay" id="gpResultOverlay" role="dialog" aria-modal="true" aria-labelledby="gpResultTitle">
-    <div class="gp-result-card">
-      <div class="gp-result-visual" id="gpResultVisual">🎉</div>
-      <div class="gp-result-kicker" id="gpResultKicker">CONGRATULATIONS!</div>
-      <h2 class="gp-result-title" id="gpResultTitle">YOU WON!</h2>
-      <p class="gp-result-desc" id="gpResultDesc"></p>
-      <button class="gp-result-close" id="gpResultClose" type="button">CLOSE</button>
     </div>
+
+    <button class="gp-spin-btn" id="gpSpinBtn" type="button" disabled>🔒 COMPLETE ALL LINKS FIRST</button>
+    <p class="spin-lock-note" id="gpLockNote">Open Instagram, YouTube, Facebook and Google Review above to unlock the wheel.</p>
+  </section>
+</main>
+
+<div class="gp-result-overlay" id="gpResultOverlay" role="dialog" aria-modal="true" aria-labelledby="gpResultTitle">
+  <div class="gp-result-card">
+    <div class="gp-result-emoji" id="gpResultEmoji">🎉</div>
+    <div class="gp-result-kicker" id="gpResultKicker">CONGRATULATIONS!</div>
+    <h2 class="gp-result-title" id="gpResultTitle">YOU WON!</h2>
+    <p class="gp-result-desc" id="gpResultDesc"></p>
+    <button class="gp-result-close" id="gpResultClose" type="button">CLOSE</button>
   </div>
-  <div class="gp-confetti" id="gpConfetti" aria-hidden="true"></div>
+</div>
+<div class="gp-confetti" id="gpConfetti" aria-hidden="true"></div>
 
 <script>
+/* Direct app redirect on mobile (with web fallback) */
+const ua = navigator.userAgent || '';
+const isAndroid = /Android/i.test(ua);
+const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+document.querySelectorAll('a[data-app-android], a[data-app-ios]').forEach(link => {
+  link.addEventListener('click', e => {
+    const appUrl = isAndroid ? link.dataset.appAndroid : (isIOS ? link.dataset.appIos : '');
+    if (!appUrl) return;
+    e.preventDefault();
+    const fallbackUrl = link.href;
+    const start = Date.now();
+    window.location.href = appUrl;
+    setTimeout(() => {
+      if (Date.now() - start < 1600) {
+        window.location.href = fallbackUrl;
+      }
+    }, 1000);
+  });
+});
+
+/* Session-only 4-link unlock */
+const requiredLinks = Array.from(document.querySelectorAll('a[data-required-link]'));
+const openedLinks = new Set();
+const gpSpinBtn = document.getElementById('gpSpinBtn');
+const gpProgressText = document.getElementById('gpProgressText');
+const gpProgressCount = document.getElementById('gpProgressCount');
+const gpProgressFill = document.getElementById('gpProgressFill');
+const gpLockNote = document.getElementById('gpLockNote');
+
+requiredLinks.forEach((link, index) => {
+  link.addEventListener('click', () => {
+    openedLinks.add(index);
+    link.classList.add('done');
+    const sub = link.querySelector('.sub');
+    if (sub) sub.textContent = '✓ Opened';
+    const count = openedLinks.size, total = requiredLinks.length;
+    gpProgressCount.textContent = count + ' / ' + total;
+    gpProgressFill.style.width = (count / total * 100) + '%';
+    if (count === total) {
+      gpProgressText.textContent = 'All links opened — wheel unlocked!';
+      gpSpinBtn.disabled = false;
+      gpSpinBtn.textContent = '✦ SPIN THE WHEEL ✦';
+      gpLockNote.innerHTML = '<strong>Unlocked!</strong> Good luck — spin to reveal your gift.';
+    } else {
+      gpProgressText.textContent = 'Keep going — open the remaining links';
+      gpLockNote.textContent = 'Great! ' + (total - count) + ' more link' + (total - count === 1 ? '' : 's') + ' to open before spinning.';
+    }
+  }, { passive: true });
+});
+
+/* Four equally sized sectors: 25% odds each */
 (() => {
-  try {
-    /* ---------- Inline SVG Product Graphics ---------- */
-    const SVG_TEMPERED_GLASS = `
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="tgScreen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#c084fc"/>
-            <stop offset="45%" stop-color="#3b82f6"/>
-            <stop offset="100%" stop-color="#0f172a"/>
-          </linearGradient>
-          <linearGradient id="tgGlass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.62)"/>
-            <stop offset="50%" stop-color="rgba(56,189,248,0.22)"/>
-            <stop offset="100%" stop-color="rgba(15,23,42,0.52)"/>
-          </linearGradient>
-        </defs>
-        <!-- Smartphone body -->
-        <rect x="21" y="13" width="46" height="76" rx="9" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-        <rect x="24" y="16" width="40" height="70" rx="7" fill="url(#tgScreen)"/>
-        <rect x="37" y="19" width="14" height="3.5" rx="2" fill="#0f172a"/>
-        <circle cx="44" cy="48" r="13" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
-        <!-- Tempered glass floating over screen -->
-        <rect x="34" y="9" width="45" height="78" rx="9" fill="url(#tgGlass)" stroke="#e2e8f0" stroke-width="2"/>
-        <path d="M36 46 L68 10 L78 10 L36 60 Z" fill="rgba(255,255,255,0.45)"/>
-        <rect x="49" y="12" width="15" height="3" rx="1.5" fill="rgba(15,23,42,0.55)"/>
-      </svg>`;
+  const canvas = document.getElementById('gpWheel'), ctx = canvas.getContext('2d');
+  const button = document.getElementById('gpSpinBtn'), overlay = document.getElementById('gpResultOverlay');
+  const TAU = Math.PI * 2, arc = TAU / 4;
 
-    const SVG_NECKBAND = `
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="nbOlive" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#869e74"/>
-            <stop offset="50%" stop-color="#5d734e"/>
-            <stop offset="100%" stop-color="#3e4f34"/>
-          </linearGradient>
-        </defs>
-        <!-- Flexible olive collar -->
-        <path d="M26 58 C 12 36, 22 14, 50 14 C 78 14, 88 36, 74 58" fill="none" stroke="url(#nbOlive)" stroke-width="6.5" stroke-linecap="round"/>
-        <!-- Left & right control pods -->
-        <rect x="20" y="54" width="11" height="25" rx="5" transform="rotate(-16 25 66)" fill="url(#nbOlive)" stroke="#2f3d27" stroke-width="1"/>
-        <rect x="24" y="61" width="3" height="10" rx="1.5" transform="rotate(-16 25 66)" fill="#1f2937"/>
-        <rect x="69" y="54" width="11" height="25" rx="5" transform="rotate(16 75 66)" fill="url(#nbOlive)" stroke="#2f3d27" stroke-width="1"/>
-        <!-- Earbud wires -->
-        <path d="M28 74 C 31 85, 39 85, 42 46" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M72 74 C 69 85, 61 85, 58 46" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- Magnetic black earbuds -->
-        <ellipse cx="42" cy="40" rx="6.5" ry="5" fill="#1e293b"/>
-        <ellipse cx="46" cy="40" rx="3" ry="3.5" fill="#64748b"/>
-        <ellipse cx="58" cy="40" rx="6.5" ry="5" fill="#1e293b"/>
-        <ellipse cx="54" cy="40" rx="3" ry="3.5" fill="#64748b"/>
-      </svg>`;
+  const prizes = [
+    { name: 'TEMPERED GLASS', sub: '₹99 VALUE', emoji: '📱', imgSrc: 'image_6163c5.jpg', badgeBg: '#091120', color: '#1768dc', text: '#fff', title: 'TEMPERED GLASS!', desc: 'You won a tempered glass worth ₹99. Show this result at the Galaxy Point counter.', kicker: 'LUCKY YOU!' },
+    { name: 'NECKBAND', sub: '₹199 VALUE', emoji: '🎧', imgSrc: 'image_616384.png', badgeBg: '#ffffff', color: '#12a6bd', text: '#062b48', title: 'NECKBAND!', desc: 'You won a neckband worth ₹199. Show this result at the Galaxy Point counter.', kicker: 'AWESOME WIN!' },
+    { name: 'REDMI BUDS 5', sub: '₹999 VALUE', emoji: '🎵', imgSrc: 'image_616020.jpg', badgeBg: '#ffffff', color: '#f4bd48', text: '#402708', title: 'REDMI BUDS 5!', desc: 'You won Redmi Buds 5 worth ₹999. Show this result at the Galaxy Point counter.', kicker: 'JACKPOT MOMENT!' },
+    { name: 'BETTER LUCK', sub: 'NEXT TIME', emoji: '🤞', imgSrc: null, badgeBg: null, color: '#e94e69', text: '#fff', title: 'BETTER LUCK NEXT TIME', desc: 'Thank you for connecting with Galaxy Point. Keep smiling and visit us again!', kicker: 'KEEP THE GOOD VIBES!' }
+  ];
 
-    const SVG_REDMI_BUDS = `
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="rbCase" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="65%" stop-color="#e2e8f0"/>
-            <stop offset="100%" stop-color="#cbd5e1"/>
-          </linearGradient>
-          <linearGradient id="rbBud" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#dbeafe"/>
-          </linearGradient>
-        </defs>
-        <!-- Open case lid -->
-        <rect x="20" y="16" width="60" height="34" rx="14" fill="url(#rbCase)" stroke="#cbd5e1" stroke-width="1.2"/>
-        <rect x="25" y="21" width="50" height="25" rx="11" fill="#94a3b8" opacity="0.45"/>
-        <!-- Left & right white wireless earbuds -->
-        <ellipse cx="38" cy="40" rx="9" ry="7.5" fill="url(#rbBud)" stroke="#cbd5e1" stroke-width="0.9"/>
-        <ellipse cx="33" cy="39.5" rx="3.2" ry="4.4" fill="#94a3b8"/>
-        <ellipse cx="62" cy="40" rx="9" ry="7.5" fill="url(#rbBud)" stroke="#cbd5e1" stroke-width="0.9"/>
-        <ellipse cx="67" cy="39.5" rx="3.2" ry="4.4" fill="#94a3b8"/>
-        <!-- Lower charging case body -->
-        <path d="M18 49 Q18 46 22 46 L78 46 Q82 46 82 49 L81 74 Q80 86 64 86 L36 86 Q20 86 19 74 Z" fill="url(#rbCase)" stroke="#cbd5e1" stroke-width="1.2"/>
-        <rect x="43" y="61" width="14" height="3" rx="1.5" fill="#ffffff"/>
-        <path d="M24 53 Q50 50 76 53" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-      </svg>`;
+  const loadedImgs = {};
+  prizes.forEach((p, idx) => {
+    if (!p.imgSrc) return;
+    const im = new Image();
+    im.onload = () => { loadedImgs[idx] = im; draw(); };
+    im.src = p.imgSrc;
+  });
 
-    /* Populate Prize Preview Cards immediately */
-    document.getElementById('pv-glass').innerHTML = SVG_TEMPERED_GLASS;
-    document.getElementById('pv-neckband').innerHTML = SVG_NECKBAND;
-    document.getElementById('pv-buds').innerHTML = SVG_REDMI_BUDS;
+  let rotation = 0, busy = false;
 
-    /* ---------- 4 Social Links Unlock Logic (session-only) ---------- */
-    const requiredLinks = Array.from(document.querySelectorAll('a[data-required-link]'));
-    const openedLinks = new Set();
-    const gpSpinBtn = document.getElementById('gpSpinBtn');
-    const gpProgressText = document.getElementById('gpProgressText');
-    const gpProgressCount = document.getElementById('gpProgressCount');
-    const gpProgressFill = document.getElementById('gpProgressFill');
-    const gpLockNote = document.getElementById('gpLockNote');
+  function draw() {
+    const c = 450, r = 438;
+    ctx.clearRect(0, 0, 900, 900);
+    prizes.forEach((p, i) => {
+      const a = -Math.PI / 2 + i * arc, b = a + arc;
+      ctx.beginPath();
+      ctx.moveTo(c, c);
+      ctx.arc(c, c, r, a, b);
+      ctx.closePath();
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 8;
+      ctx.stroke();
 
-    requiredLinks.forEach((link, index) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault(); // Stay inside live preview
-        openedLinks.add(index);
-        link.classList.add('visited');
-        const sub = link.querySelector('.sub');
-        if (sub) sub.textContent = 'Unlocked ✓';
+      ctx.save();
+      ctx.translate(c, c);
+      ctx.rotate(a + arc / 2);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
 
-        const count = openedLinks.size;
-        const total = requiredLinks.length;
-        gpProgressCount.textContent = count + ' / ' + total;
-        gpProgressFill.style.width = ((count / total) * 100) + '%';
+      const im = loadedImgs[i];
+      if (im) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(r * 0.65, -42, 48, 0, TAU);
+        ctx.fillStyle = p.badgeBg || '#fff';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#fff5cc';
+        ctx.stroke();
+        ctx.clip();
+        ctx.drawImage(im, r * 0.65 - 42, -84, 84, 84);
+        ctx.restore();
+      } else {
+        ctx.font = '66px Arial';
+        ctx.fillText(p.emoji, r * 0.65, -36);
+      }
 
-        if (count === total) {
-          gpProgressText.textContent = 'All links opened — wheel unlocked!';
-          gpSpinBtn.disabled = false;
-          gpSpinBtn.textContent = '✦ SPIN THE WHEEL ✦';
-          gpLockNote.innerHTML = '<strong>Unlocked!</strong> Good luck — spin to reveal your gift.';
-        } else {
-          const left = total - count;
-          gpProgressText.textContent = 'Keep going — open the remaining links';
-          gpLockNote.textContent = 'Great! ' + left + ' more link' + (left === 1 ? '' : 's') + ' to open before spinning.';
-        }
-      });
+      ctx.fillStyle = p.text;
+      ctx.font = '900 28px Inter, Arial';
+      ctx.fillText(p.name, r * 0.65, 34);
+      ctx.font = '800 21px Inter, Arial';
+      ctx.fillText(p.sub, r * 0.65, 68);
+      ctx.restore();
     });
 
-    /* ---------- Golden-Rimmed 4-Sector Wheel (Immediate Synchronous Draw) ---------- */
-    const wheelCanvas = document.getElementById('gpWheel');
-    const wctx = wheelCanvas.getContext('2d');
-    const overlay = document.getElementById('gpResultOverlay');
-    const TAU = Math.PI * 2;
-    const arc = TAU / 4;
+    ctx.beginPath();
+    ctx.arc(c, c, r, 0, TAU);
+    ctx.strokeStyle = '#fff4c8';
+    ctx.lineWidth = 13;
+    ctx.stroke();
 
-    const prizes = [
-      {
-        name: 'REDMI BUDS 5',
-        sub: '₹999 VALUE',
-        drawType: 'buds',
-        resClass: 'res-light',
-        svg: SVG_REDMI_BUDS,
-        grad: ['#f1ca63', '#bd891e'],
-        text: '#382205',
-        title: 'REDMI BUDS 5!',
-        desc: 'You won Redmi Buds 5 worth ₹999. Show this result at the Galaxy Point counter.',
-        kicker: 'JACKPOT MOMENT!',
-        badgeBg: '#ffffff'
-      },
-      {
-        name: 'NECKBAND',
-        sub: '₹199 VALUE',
-        drawType: 'neckband',
-        resClass: 'res-light',
-        svg: SVG_NECKBAND,
-        grad: ['#1ea8bd', '#0c5c75'],
-        text: '#ffffff',
-        title: 'NECKBAND!',
-        desc: 'You won a neckband worth ₹199. Show this result at the Galaxy Point counter.',
-        kicker: 'AWESOME WIN!',
-        badgeBg: '#ffffff'
-      },
-      {
-        name: 'TEMPERED GLASS',
-        sub: '₹99 VALUE',
-        drawType: 'glass',
-        resClass: 'res-dark',
-        svg: SVG_TEMPERED_GLASS,
-        grad: ['#2563eb', '#133a8a'],
-        text: '#ffffff',
-        title: 'TEMPERED GLASS!',
-        desc: 'You won a tempered glass worth ₹99. Show this result at the Galaxy Point counter.',
-        kicker: 'LUCKY YOU!',
-        badgeBg: '#0a1020'
-      },
-      {
-        name: 'BETTER LUCK',
-        sub: 'NEXT TIME',
-        drawType: 'luck',
-        resClass: '',
-        emoji: '🤞',
-        grad: ['#c6394c', '#7c1724'],
-        text: '#ffffff',
-        title: 'BETTER LUCK NEXT TIME',
-        desc: 'Thank you for connecting with Galaxy Point. Keep smiling and visit us again!',
-        kicker: 'KEEP THE GOOD VIBES!',
-        badgeBg: null
-      }
-    ];
-
-    /* Draw crisp vector product icons directly on canvas inside circular badges */
-    function drawBadgeGraphic(type, x, y, r, bg) {
-      if (type === 'luck') {
-        wctx.font = '72px Arial, sans-serif';
-        wctx.fillText('🤞', x, y + 6);
-        return;
-      }
-
-      wctx.save();
-      wctx.beginPath();
-      wctx.arc(x, y, r, 0, TAU);
-      wctx.shadowColor = 'rgba(0,0,0,0.35)';
-      wctx.shadowBlur = 12;
-      wctx.fillStyle = bg;
-      wctx.fill();
-      wctx.shadowBlur = 0;
-      wctx.strokeStyle = 'rgba(255,246,214,0.92)';
-      wctx.lineWidth = 4;
-      wctx.stroke();
-
-      wctx.translate(x, y);
-      if (type === 'glass') {
-        // Smartphone
-        wctx.fillStyle = '#1e293b';
-        wctx.strokeStyle = '#94a3b8';
-        wctx.lineWidth = 2;
-        roundRect(wctx, -26, -32, 34, 58, 7);
-        wctx.fill();
-        wctx.stroke();
-        const sg = wctx.createLinearGradient(-22, -28, 8, 22);
-        sg.addColorStop(0, '#c084fc');
-        sg.addColorStop(0.5, '#3b82f6');
-        sg.addColorStop(1, '#0f172a');
-        wctx.fillStyle = sg;
-        roundRect(wctx, -23, -29, 28, 52, 5);
-        wctx.fill();
-        // Floating tempered glass overlay
-        const gg = wctx.createLinearGradient(-12, -36, 26, 26);
-        gg.addColorStop(0, 'rgba(255,255,255,0.68)');
-        gg.addColorStop(0.5, 'rgba(56,189,248,0.28)');
-        gg.addColorStop(1, 'rgba(15,23,42,0.45)');
-        wctx.fillStyle = gg;
-        wctx.strokeStyle = '#f8fafc';
-        wctx.lineWidth = 2.2;
-        roundRect(wctx, -10, -34, 34, 60, 7);
-        wctx.fill();
-        wctx.stroke();
-      } else if (type === 'neckband') {
-        // Olive collar arc
-        wctx.strokeStyle = '#5d734e';
-        wctx.lineWidth = 7;
-        wctx.lineCap = 'round';
-        wctx.beginPath();
-        wctx.arc(0, -6, 26, Math.PI * 0.85, Math.PI * 2.15);
-        wctx.stroke();
-        // Control pods
-        wctx.fillStyle = '#4e6340';
-        roundRect(wctx, -30, 8, 11, 22, 4);
-        wctx.fill();
-        roundRect(wctx, 19, 8, 11, 22, 4);
-        wctx.fill();
-        // Wires
-        wctx.strokeStyle = '#1e293b';
-        wctx.lineWidth = 2.5;
-        wctx.beginPath();
-        wctx.moveTo(-22, 26);
-        wctx.quadraticCurveTo(-14, 38, -9, -6);
-        wctx.moveTo(22, 26);
-        wctx.quadraticCurveTo(14, 38, 9, -6);
-        wctx.stroke();
-        // Earbuds
-        wctx.fillStyle = '#1e293b';
-        wctx.beginPath();
-        wctx.arc(-9, -8, 6.5, 0, TAU);
-        wctx.arc(9, -8, 6.5, 0, TAU);
-        wctx.fill();
-      } else if (type === 'buds') {
-        // Open lid
-        wctx.fillStyle = '#e2e8f0';
-        wctx.strokeStyle = '#cbd5e1';
-        wctx.lineWidth = 2;
-        roundRect(wctx, -28, -32, 56, 30, 12);
-        wctx.fill();
-        wctx.stroke();
-        // Earbuds peeking out
-        wctx.fillStyle = '#ffffff';
-        wctx.beginPath();
-        wctx.ellipse(-12, -8, 9, 8, 0, 0, TAU);
-        wctx.ellipse(12, -8, 9, 8, 0, 0, TAU);
-        wctx.fill();
-        wctx.stroke();
-        // Case base
-        wctx.fillStyle = '#f1f5f9';
-        roundRect(wctx, -30, -4, 60, 36, 14);
-        wctx.fill();
-        wctx.stroke();
-        // LED line
-        wctx.fillStyle = '#38bdf8';
-        roundRect(wctx, -8, 12, 16, 3.5, 2);
-        wctx.fill();
-      }
-      wctx.restore();
-    }
-
-    function roundRect(ctx, x, y, w, h, r) {
+    for (let i = 0; i < 24; i++) {
+      const a = i * TAU / 24 - Math.PI / 2;
       ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
+      ctx.arc(c + Math.cos(a) * (r - 7), c + Math.sin(a) * (r - 7), 5, 0, TAU);
+      ctx.fillStyle = i % 2 ? '#fff' : '#ffe08a';
+      ctx.fill();
     }
-
-    function drawWheel() {
-      const c = 450, r = 436;
-      wctx.clearRect(0, 0, 900, 900);
-
-      prizes.forEach((p, i) => {
-        const a = -Math.PI / 2 + i * arc;
-        const b = a + arc;
-        const mid = a + arc / 2;
-
-        const grad = wctx.createRadialGradient(
-          c + Math.cos(mid) * 140,
-          c + Math.sin(mid) * 140,
-          30,
-          c,
-          c,
-          r
-        );
-        grad.addColorStop(0, p.grad[0]);
-        grad.addColorStop(1, p.grad[1]);
-
-        wctx.beginPath();
-        wctx.moveTo(c, c);
-        wctx.arc(c, c, r, a, b);
-        wctx.closePath();
-        wctx.fillStyle = grad;
-        wctx.fill();
-
-        wctx.strokeStyle = 'rgba(255, 240, 185, 0.88)';
-        wctx.lineWidth = 6;
-        wctx.stroke();
-
-        wctx.save();
-        wctx.translate(c, c);
-        wctx.rotate(mid);
-        wctx.textAlign = 'center';
-        wctx.textBaseline = 'middle';
-
-        drawBadgeGraphic(p.drawType, r * 0.64, -46, 52, p.badgeBg);
-
-        wctx.fillStyle = p.text;
-        wctx.font = '900 26px system-ui, Arial, sans-serif';
-        wctx.fillText(p.name, r * 0.64, 38);
-
-        wctx.font = '800 20px system-ui, Arial, sans-serif';
-        wctx.globalAlpha = 0.92;
-        wctx.fillText(p.sub, r * 0.64, 68);
-        wctx.globalAlpha = 1;
-        wctx.restore();
-      });
-
-      // Outer golden rim & studs
-      wctx.beginPath();
-      wctx.arc(c, c, r, 0, TAU);
-      wctx.strokeStyle = '#fff0b3';
-      wctx.lineWidth = 14;
-      wctx.stroke();
-
-      for (let i = 0; i < 24; i++) {
-        const ang = i * TAU / 24 - Math.PI / 2;
-        wctx.beginPath();
-        wctx.arc(c + Math.cos(ang) * (r - 2), c + Math.sin(ang) * (r - 2), i % 2 === 0 ? 7 : 5, 0, TAU);
-        wctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#ffe08a';
-        wctx.fill();
-      }
-    }
-
-    drawWheel();
-
-    /* ---------- Confetti & Spin Animation ---------- */
-    let rotation = 0;
-    let busy = false;
-
-    function launchConfetti() {
-      const root = document.getElementById('gpConfetti');
-      const colors = ['#ffd56a', '#38bdf8', '#ffffff', '#ff6685', '#76f0b2'];
-      root.innerHTML = '';
-      for (let i = 0; i < 95; i++) {
-        const el = document.createElement('i');
-        el.style.left = Math.random() * 100 + '%';
-        el.style.background = colors[i % colors.length];
-        el.style.setProperty('--dur', (2.2 + Math.random() * 2) + 's');
-        el.style.setProperty('--drift', ((Math.random() - 0.5) * 240) + 'px');
-        el.style.animationDelay = (Math.random() * 0.35) + 's';
-        root.appendChild(el);
-      }
-      setTimeout(() => { root.innerHTML = ''; }, 4600);
-    }
-
-    function spin() {
-      if (busy || gpSpinBtn.disabled) return;
-      busy = true;
-      gpSpinBtn.disabled = true;
-      gpSpinBtn.textContent = 'SPINNING...';
-
-      const winner = Math.floor(Math.random() * 4);
-      const turns = 6 + Math.floor(Math.random() * 3);
-      const target = (((-(winner + 0.5) * arc) % TAU) + TAU) % TAU;
-      const current = ((rotation % TAU) + TAU) % TAU;
-      const delta = ((target - current) % TAU + TAU) % TAU;
-
-      const start = rotation;
-      const end = rotation + turns * TAU + delta;
-      const duration = 5200;
-      const startTime = performance.now();
-
-      function frame(now) {
-        const t = Math.min(1, (now - startTime) / duration);
-        const ease = 1 - Math.pow(1 - t, 5);
-        rotation = start + (end - start) * ease;
-        wheelCanvas.style.transform = 'rotate(' + rotation + 'rad)';
-        if (t < 1) {
-          requestAnimationFrame(frame);
-          return;
-        }
-        rotation = end;
-        busy = false;
-        gpSpinBtn.disabled = false;
-        gpSpinBtn.textContent = '✦ SPIN AGAIN ✦';
-
-        const p = prizes[winner];
-        const vis = document.getElementById('gpResultVisual');
-        vis.className = 'gp-result-visual' + (p.resClass ? ' ' + p.resClass : '');
-        vis.innerHTML = p.svg ? p.svg : p.emoji;
-        document.getElementById('gpResultKicker').textContent = p.kicker;
-        document.getElementById('gpResultTitle').textContent = p.title;
-        document.getElementById('gpResultDesc').textContent = p.desc;
-        overlay.classList.add('show');
-        if (winner !== 3) launchConfetti();
-      }
-      requestAnimationFrame(frame);
-    }
-
-    gpSpinBtn.addEventListener('click', spin);
-    const closeModal = () => overlay.classList.remove('show');
-    document.getElementById('gpResultClose').addEventListener('click', closeModal);
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-    /* ---------- Lightweight Sparkles & Dots Background Canvas ---------- */
-    const cv = document.getElementById('fx');
-    const cx = cv.getContext('2d');
-    let W = 0, H = 0, tick = 0, particles = [];
-
-    function resizeFx() {
-      const d = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
-      cv.width = W * d;
-      cv.height = H * d;
-      cx.setTransform(d, 0, 0, d, 0, 0);
-      particles = Array.from({ length: Math.min(36, Math.round(W / 28) + 14) }, (_, i) => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        s: 2.5 + Math.random() * 4.5,
-        v: 0.14 + Math.random() * 0.28,
-        p: Math.random() * TAU,
-        star: i % 2 === 0
-      }));
-    }
-
-    function drawStar(x, y, r, alpha) {
-      cx.save();
-      cx.translate(x, y);
-      cx.fillStyle = 'rgba(56, 189, 248, ' + alpha + ')';
-      cx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? r : r * 0.26;
-        const ang = (i * Math.PI) / 4;
-        if (i === 0) cx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-        else cx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-      }
-      cx.closePath();
-      cx.fill();
-      cx.restore();
-    }
-
-    function animateFx() {
-      tick += 0.015;
-      cx.clearRect(0, 0, W, H);
-      particles.forEach((pt) => {
-        pt.y -= pt.v;
-        pt.x += Math.sin(tick + pt.p) * 0.22;
-        if (pt.y < -14) {
-          pt.y = H + 14;
-          pt.x = Math.random() * W;
-        }
-        const alpha = 0.25 + 0.45 * Math.abs(Math.sin(tick * 1.6 + pt.p));
-        if (pt.star) {
-          drawStar(pt.x, pt.y, pt.s, alpha);
-        } else {
-          cx.fillStyle = 'rgba(11, 92, 255, ' + (alpha * 0.65) + ')';
-          cx.beginPath();
-          cx.arc(pt.x, pt.y, pt.s * 0.45, 0, TAU);
-          cx.fill();
-        }
-      });
-      requestAnimationFrame(animateFx);
-    }
-
-    window.addEventListener('resize', resizeFx);
-    resizeFx();
-    animateFx();
-  } catch (err) {
-    console.error('Galaxy Point initialization error:', err);
   }
+  draw();
+
+  function confetti() {
+    const root = document.getElementById('gpConfetti');
+    const colors = ['#ffd56a', '#42d8ff', '#fff', '#ff6685', '#76f0b2'];
+    root.innerHTML = '';
+    for (let i = 0; i < 100; i++) {
+      const el = document.createElement('i');
+      el.style.left = Math.random() * 100 + '%';
+      el.style.background = colors[i % colors.length];
+      el.style.setProperty('--dur', 2.2 + Math.random() * 2 + 's');
+      el.style.setProperty('--drift', (Math.random() - 0.5) * 240 + 'px');
+      el.style.animationDelay = Math.random() * 0.35 + 's';
+      root.appendChild(el);
+    }
+    setTimeout(() => root.innerHTML = '', 4800);
+  }
+
+  function spin() {
+    if (busy || button.disabled) return;
+    busy = true;
+    button.disabled = true;
+    button.textContent = 'SPINNING...';
+    const winner = Math.floor(Math.random() * 4);
+    const turns = 6 + Math.floor(Math.random() * 3);
+    const target = ((-(winner + 0.5) * arc) % TAU + TAU) % TAU;
+    const current = ((rotation % TAU) + TAU) % TAU;
+    const delta = ((target - current) % TAU + TAU) % TAU;
+    const start = rotation, end = rotation + turns * TAU + delta;
+    const duration = 5600, startTime = performance.now();
+
+    function frame(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - t, 5);
+      rotation = start + (end - start) * ease;
+      canvas.style.transform = 'rotate(' + rotation + 'rad)';
+      if (t < 1) { requestAnimationFrame(frame); return; }
+      rotation = end;
+      busy = false;
+      button.disabled = false;
+      button.textContent = '✦ SPIN AGAIN ✦';
+      const p = prizes[winner];
+      document.getElementById('gpResultEmoji').textContent = p.emoji;
+      document.getElementById('gpResultKicker').textContent = p.kicker;
+      document.getElementById('gpResultTitle').textContent = p.title;
+      document.getElementById('gpResultDesc').textContent = p.desc;
+      overlay.classList.add('show');
+      if (winner !== 3) confetti();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  button.addEventListener('click', spin);
+  const close = () => overlay.classList.remove('show');
+  document.getElementById('gpResultClose').addEventListener('click', close);
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
+
+/* Real-time floating 4-point stars & sparkles background */
+const cv = document.getElementById('fx'), cx = cv.getContext('2d');
+let W, H, P = [];
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * d; cv.height = H * d;
+  cx.setTransform(d, 0, 0, d, 0, 0);
+  P = Array.from({ length: Math.min(48, Math.round(W / 20) + 16) }, (_, i) => ({
+    x: Math.random() * W, y: Math.random() * H,
+    s: 2.5 + Math.random() * 5.5,
+    v: 0.18 + Math.random() * 0.42,
+    a: Math.random() * 6,
+    star: i % 3 === 0
+  }));
+}
+function drawBg() {
+  cx.clearRect(0, 0, W, H);
+  P.forEach(p => {
+    p.y -= p.v; p.a += 0.012; p.x += Math.sin(p.a) * 0.28;
+    if (p.y < -14) { p.y = H + 14; p.x = Math.random() * W; }
+    cx.fillStyle = p.star ? 'rgba(11,92,255,.32)' : 'rgba(56,189,248,.42)';
+    cx.beginPath();
+    if (p.star) {
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 ? p.s * 0.35 : p.s * 1.45;
+        const ang = p.a * 0.4 + i * Math.PI / 4;
+        cx.lineTo(p.x + Math.cos(ang) * r, p.y + Math.sin(ang) * r);
+      }
+    } else {
+      cx.arc(p.x, p.y, p.s * 0.45, 0, 7);
+    }
+    cx.fill();
+  });
+  requestAnimationFrame(drawBg);
+}
+addEventListener('resize', size);
+size();
+drawBg();
 </script>
 </body>
 </html>
