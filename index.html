@@ -596,7 +596,8 @@ h1{
 <div class="gp-confetti" id="gpConfetti" aria-hidden="true"></div>
 
 <script>
-/* Direct app redirect on mobile (with web fallback) */
+<script>
+/* ---------- 1. Smart App Redirect (Only App Opens, No Duplicate Browser Tab) ---------- */
 const ua = navigator.userAgent || '';
 const isAndroid = /Android/i.test(ua);
 const isIOS = /iPhone|iPad|iPod/i.test(ua);
@@ -604,50 +605,93 @@ const isIOS = /iPhone|iPad|iPod/i.test(ua);
 document.querySelectorAll('a[data-app-android], a[data-app-ios]').forEach(link => {
   link.addEventListener('click', e => {
     const appUrl = isAndroid ? link.dataset.appAndroid : (isIOS ? link.dataset.appIos : '');
-    if (!appUrl) return;
+    if (!appUrl) return; // Desktop opens normal web link
+
     e.preventDefault();
     const fallbackUrl = link.href;
-    const start = Date.now();
-    window.location.href = appUrl;
-    setTimeout(() => {
-      if (Date.now() - start < 1600) {
-        window.location.href = fallbackUrl;
+    let appOpened = false;
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        appOpened = true;
+        clearTimeout(fallbackTimer);
+        document.removeEventListener('visibilitychange', onVisibilityChange);
       }
-    }, 1000);
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    // Try opening the native app
+    window.location.href = appUrl;
+
+    // Fallback to web ONLY if the app did not open (not installed)
+    const fallbackTimer = setTimeout(() => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (!appOpened && !document.hidden) {
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      }
+    }, 1500);
   });
 });
 
-/* Session-only 4-link unlock */
+/* ---------- 2. 4-Link Unlock + Persistent State ---------- */
 const requiredLinks = Array.from(document.querySelectorAll('a[data-required-link]'));
-const openedLinks = new Set();
+const savedOpened = JSON.parse(localStorage.getItem('gp_opened_links') || '[]');
+const openedLinks = new Set(savedOpened);
+const SPIN_DONE_KEY = 'gp_spin_done';
+let hasSpun = localStorage.getItem(SPIN_DONE_KEY) === 'true';
+
 const gpSpinBtn = document.getElementById('gpSpinBtn');
 const gpProgressText = document.getElementById('gpProgressText');
 const gpProgressCount = document.getElementById('gpProgressCount');
 const gpProgressFill = document.getElementById('gpProgressFill');
 const gpLockNote = document.getElementById('gpLockNote');
 
+function updateProgressUI() {
+  const count = openedLinks.size;
+  const total = requiredLinks.length;
+
+  requiredLinks.forEach((link, idx) => {
+    if (openedLinks.has(idx)) {
+      link.classList.add('done');
+      const sub = link.querySelector('.sub');
+      if (sub) sub.textContent = '✓ Opened';
+    }
+  });
+
+  gpProgressCount.textContent = count + ' / ' + total;
+  gpProgressFill.style.width = (count / total * 100) + '%';
+
+  if (hasSpun) {
+    gpProgressText.textContent = 'Reward claimed — one spin per customer';
+    gpSpinBtn.disabled = true;
+    gpSpinBtn.textContent = '✓ ALREADY SPUN';
+    gpLockNote.innerHTML = 'You have already used your <strong>1 free spin</strong>. Thank you for visiting Galaxy Point!';
+  } else if (count === total) {
+    gpProgressText.textContent = 'All links opened — wheel unlocked!';
+    gpSpinBtn.disabled = false;
+    gpSpinBtn.textContent = '✦ SPIN THE WHEEL ✦';
+    gpLockNote.innerHTML = '<strong>Unlocked!</strong> You get <strong>1 spin</strong> — good luck!';
+  } else {
+    gpProgressText.textContent = 'Complete all 4 steps to unlock';
+    gpSpinBtn.disabled = true;
+    gpSpinBtn.textContent = '🔒 COMPLETE ALL LINKS FIRST';
+    gpLockNote.textContent = count === 0
+      ? 'Open Instagram, YouTube, Facebook and Google Review above to unlock the wheel.'
+      : 'Great! ' + (total - count) + ' more link' + (total - count === 1 ? '' : 's') + ' to open before spinning.';
+  }
+}
+
 requiredLinks.forEach((link, index) => {
   link.addEventListener('click', () => {
     openedLinks.add(index);
-    link.classList.add('done');
-    const sub = link.querySelector('.sub');
-    if (sub) sub.textContent = '✓ Opened';
-    const count = openedLinks.size, total = requiredLinks.length;
-    gpProgressCount.textContent = count + ' / ' + total;
-    gpProgressFill.style.width = (count / total * 100) + '%';
-    if (count === total) {
-      gpProgressText.textContent = 'All links opened — wheel unlocked!';
-      gpSpinBtn.disabled = false;
-      gpSpinBtn.textContent = '✦ SPIN THE WHEEL ✦';
-      gpLockNote.innerHTML = '<strong>Unlocked!</strong> Good luck — spin to reveal your gift.';
-    } else {
-      gpProgressText.textContent = 'Keep going — open the remaining links';
-      gpLockNote.textContent = 'Great! ' + (total - count) + ' more link' + (total - count === 1 ? '' : 's') + ' to open before spinning.';
-    }
+    localStorage.setItem('gp_opened_links', JSON.stringify(Array.from(openedLinks)));
+    updateProgressUI();
   }, { passive: true });
 });
 
-/* Four equally sized sectors: 25% odds each */
+updateProgressUI();
+
+/* ---------- 3. Spin & Win Wheel (One-Time Spin Only) ---------- */
 (() => {
   const canvas = document.getElementById('gpWheel'), ctx = canvas.getContext('2d');
   const button = document.getElementById('gpSpinBtn'), overlay = document.getElementById('gpResultOverlay');
@@ -750,10 +794,11 @@ requiredLinks.forEach((link, index) => {
   }
 
   function spin() {
-    if (busy || button.disabled) return;
+    if (busy || button.disabled || hasSpun) return;
     busy = true;
     button.disabled = true;
     button.textContent = 'SPINNING...';
+
     const winner = Math.floor(Math.random() * 4);
     const turns = 6 + Math.floor(Math.random() * 3);
     const target = ((-(winner + 0.5) * arc) % TAU + TAU) % TAU;
@@ -768,10 +813,13 @@ requiredLinks.forEach((link, index) => {
       rotation = start + (end - start) * ease;
       canvas.style.transform = 'rotate(' + rotation + 'rad)';
       if (t < 1) { requestAnimationFrame(frame); return; }
+
       rotation = end;
       busy = false;
-      button.disabled = false;
-      button.textContent = '✦ SPIN AGAIN ✦';
+      hasSpun = true;
+      localStorage.setItem(SPIN_DONE_KEY, 'true');
+      updateProgressUI();
+
       const p = prizes[winner];
       document.getElementById('gpResultEmoji').textContent = p.emoji;
       document.getElementById('gpResultKicker').textContent = p.kicker;
@@ -790,7 +838,7 @@ requiredLinks.forEach((link, index) => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
 
-/* Real-time floating 4-point stars & sparkles background */
+/* ---------- 4. Real-time Floating 4-Point Stars & Sparkles ---------- */
 const cv = document.getElementById('fx'), cx = cv.getContext('2d');
 let W, H, P = [];
 function size() {
@@ -830,5 +878,3 @@ addEventListener('resize', size);
 size();
 drawBg();
 </script>
-</body>
-</html>
