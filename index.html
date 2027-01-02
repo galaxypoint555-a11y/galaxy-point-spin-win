@@ -596,7 +596,6 @@ h1{
 <div class="gp-confetti" id="gpConfetti" aria-hidden="true"></div>
 
 <script>
-<script>
 /* ---------- 1. Smart App Redirect (Only App Opens, No Duplicate Browser Tab) ---------- */
 const ua = navigator.userAgent || '';
 const isAndroid = /Android/i.test(ua);
@@ -633,7 +632,7 @@ document.querySelectorAll('a[data-app-android], a[data-app-ios]').forEach(link =
   });
 });
 
-/* ---------- 2. 4-Link Unlock + Persistent State ---------- */
+/* ---------- 2. 4-Link Unlock + Persistent One-Time State ---------- */
 const requiredLinks = Array.from(document.querySelectorAll('a[data-required-link]'));
 const savedOpened = JSON.parse(localStorage.getItem('gp_opened_links') || '[]');
 const openedLinks = new Set(savedOpened);
@@ -691,7 +690,7 @@ requiredLinks.forEach((link, index) => {
 
 updateProgressUI();
 
-/* ---------- 3. Spin & Win Wheel (One-Time Spin Only) ---------- */
+/* ---------- 3. Spin & Win Wheel (One-Time Spin Only, 25% Equal Odds) ---------- */
 (() => {
   const canvas = document.getElementById('gpWheel'), ctx = canvas.getContext('2d');
   const button = document.getElementById('gpSpinBtn'), overlay = document.getElementById('gpResultOverlay');
@@ -878,3 +877,5 @@ addEventListener('resize', size);
 size();
 drawBg();
 </script>
+</body>
+</html>
